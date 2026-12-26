@@ -584,19 +584,22 @@ window.addEventListener("popstate", () => {
 function renderHome() {
   const query = document.getElementById("searchPeople")?.value || "";
   const myName = getMyName();
-  const people = state.people.filter(person =>
-    person.name.toLowerCase().includes(query.trim().toLowerCase())
-  );
-  const visible = showAllPeople ? people : people.slice(0, 30);
 
-  const myPageBtn = (myName && state.people.some(p => p.name === myName))
+  // زر "صفحتي" — يظهر في الرئيسية لو المستخدم عنده صفحة
+  const myPageBtn = myName
     ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
          <span class="person-name">
            <span class="person-letter">${esc(first(myName))}</span>
            <span>صفحتي — ${esc(myName)}</span>
          </span>
          <span class="arrow">←</span>
-       </a>` : "";
+       </a>`
+    : "";
+
+  const people = state.people.filter(person =>
+    person.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+  const visible = showAllPeople ? people : people.slice(0, 30);
 
   const items = visible.length
     ? visible.map(person => `
@@ -677,7 +680,8 @@ function renderPerson() {
       </div>`;
   }).join("");
 
-  const myPageBtn = (!isMyPage && myName && state.people.some(p => p.name === myName))
+  // زر "صفحتي" — يظهر في صفحات الناس لو المستخدم عنده صفحة
+  const myPageBtn = (!isMyPage && myName)
     ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
          <span class="person-name">
            <span class="person-letter">${esc(first(myName))}</span>
@@ -686,8 +690,8 @@ function renderPerson() {
          <span class="arrow">←</span>
        </a>` : "";
 
-  const deleteBtn = isMyPage
-    ? `<button class="delete-btn" data-act="delete">🗑 احذف صفحتي</button>` : "";
+  // زر "احذف الصفحة دي" — يظهر في أي صفحة، مع تأكيد بالاسم
+  const deleteBtn = `<button class="delete-btn" data-act="delete">🗑 احذف الصفحة دي</button>`;
 
   const pePromo = `
     <div class="pe-promo">
@@ -863,22 +867,28 @@ app.addEventListener("click", async event => {
   }
 
   if (action === "delete") {
-    const myName = getMyName();
-    if (!myName || myName !== currentPerson.name) return;
-    if (!confirm("متأكد إنك عايز تحذف صفحتك وكل الردود اللي عليها؟")) return;
+    if (!currentPerson) return;
+    const target = currentPerson.name;
+    const confirmText = prompt(
+      `عشان تحذف صفحة "${target}" وكل الردود اللي عليها، اكتب الاسم "${target}" بالظبط:`
+    );
+    if (confirmText !== target) {
+      if (confirmText !== null) toast("الاسم مش مطابق — مفيش حذف");
+      return;
+    }
     button.disabled = true;
     button.textContent = "جاري الحذف...";
     try {
-      await apiPost({ type:"delete", name:myName });
-      clearMyName();
+      await apiPost({ type:"delete", name: target });
+      if (getMyName() === target) clearMyName();
       sessionStorage.removeItem(CACHE_KEY);
-      toast("اتحذفت صفحتك");
+      toast("اتحذفت الصفحة");
       playSound("success");
       navigateHome();
     } catch(error) {
       toast("خطأ: " + error.message);
       button.disabled = false;
-      button.textContent = "🗑 احذف صفحتي";
+      button.textContent = "🗑 احذف الصفحة دي";
     }
     return;
   }

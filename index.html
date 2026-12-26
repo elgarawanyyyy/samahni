@@ -88,6 +88,7 @@
     100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
   }
   @keyframes selectedPop { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  @keyframes rotate { to { transform: rotate(360deg); } }
   h2 { margin: 4px 0 10px; font-size: 26px; font-weight: 900; letter-spacing: -.5px; color: var(--ink); }
   h3 { margin: 26px 0 12px; font-size: 15px; font-weight: 700; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
   h3::before { content: ""; width: 4px; height: 16px; background: var(--brand); border-radius: 2px; }
@@ -281,8 +282,6 @@
     z-index: 100; pointer-events: none;
     animation: confettiFall 1.5s ease-out forwards;
   }
-
-  /* ============ مودال "صلي على النبي" ============ */
   .salat-modal {
     position: fixed; inset: 0; z-index: 200;
     display: grid; place-items: center;
@@ -295,9 +294,7 @@
   .salat-modal.show { opacity: 1; pointer-events: auto; }
   .salat-card {
     background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(240,253,244,.95));
-    border-radius: 28px;
-    padding: 36px 28px;
-    text-align: center;
+    border-radius: 28px; padding: 36px 28px; text-align: center;
     box-shadow: 0 30px 80px rgba(0,0,0,.5);
     max-width: 420px; width: 100%;
     transform: scale(.8) translateY(20px);
@@ -311,30 +308,11 @@
     background: conic-gradient(from 0deg, transparent, rgba(16,185,129,.15), transparent 30%);
     animation: rotate 6s linear infinite;
   }
-  @keyframes rotate { to { transform: rotate(360deg); } }
   .salat-card > * { position: relative; z-index: 1; }
-  .salat-emoji {
-    font-size: 56px; margin-bottom: 12px;
-    animation: float 2s ease-in-out infinite;
-  }
-  .salat-title {
-    font-size: 26px; font-weight: 900; color: #047857;
-    margin-bottom: 12px; line-height: 1.4;
-  }
-  .salat-text {
-    font-size: 18px; font-weight: 700; color: #0f172a;
-    line-height: 1.8; margin-bottom: 20px;
-  }
-  .salat-close {
-    background: linear-gradient(135deg, #047857, #10b981);
-    color: #fff; border: 0; cursor: pointer;
-    padding: 13px 28px; border-radius: 999px;
-    font-family: inherit; font-size: 15px; font-weight: 800;
-    transition: all var(--transition);
-    box-shadow: 0 8px 20px rgba(16,185,129,.35);
-  }
-  .salat-close:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(16,185,129,.45); }
-
+  .salat-emoji { font-size: 56px; margin-bottom: 12px; animation: float 2s ease-in-out infinite; }
+  .salat-title { font-size: 26px; font-weight: 900; color: #047857; margin-bottom: 12px; line-height: 1.4; }
+  .salat-text { font-size: 18px; font-weight: 700; color: #0f172a; line-height: 1.8; margin-bottom: 8px; }
+  .salat-sub { font-size: 13px; color: #64748b; margin-top: 12px; }
   @media (max-width: 480px) {
     header.brand { padding: 24px 16px 4px; }
     header.brand .logo { font-size: 20px; }
@@ -383,7 +361,7 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- مودال "صلي على النبي" -->
+<!-- مودال "صلي على النبي" — بدون زر، بيقفل لوحده -->
 <div class="salat-modal" id="salatModal">
   <div class="salat-card">
     <div class="salat-emoji">🕌</div>
@@ -392,7 +370,7 @@
       اللهم صلِّ وسلِّم على سيدنا محمد<br>
       وعلى آله وصحبه أجمعين
     </div>
-    <button class="salat-close" onclick="closeSalat()">آمين 🤲</button>
+    <div class="salat-sub">بيتقفل لوحده...</div>
   </div>
 </div>
 
@@ -408,37 +386,25 @@ const SINS = [
   "لو وعدتك وماعملتش", "لو أخدت حاجة ونسيت أرجعها", "لو ظلمتك"
 ];
 
-/* ============================================================
-   2) الحالة
-   ============================================================ */
 let data = { people: [], replies: [] };
 let answers = {};
 const me = new URLSearchParams(location.search).get("name");
 
 /* ============================================================
-   3) محرك الصوت (Web Audio API)
+   2) محرك الصوت
    ============================================================ */
 const Sound = (() => {
-  let ctx = null;
-  let enabled = true;
-
+  let ctx = null, enabled = true;
   function init() {
-    if (!ctx) {
-      try {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-      } catch (e) { enabled = false; }
-    }
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { enabled = false; } }
     if (ctx && ctx.state === "suspended") ctx.resume();
     return ctx;
   }
-
   function tone(freq, duration, type, volume, delay) {
     if (!enabled) return;
     const c = init(); if (!c) return;
-    const osc = c.createOscillator();
-    const gain = c.createGain();
-    osc.type = type || "sine";
-    osc.frequency.value = freq;
+    const osc = c.createOscillator(), gain = c.createGain();
+    osc.type = type || "sine"; osc.frequency.value = freq;
     gain.gain.value = 0;
     const now = c.currentTime + (delay || 0);
     gain.gain.linearRampToValueAtTime(volume || 0.08, now + 0.01);
@@ -446,14 +412,13 @@ const Sound = (() => {
     osc.connect(gain); gain.connect(c.destination);
     osc.start(now); osc.stop(now + duration + 0.02);
   }
-
   function noise(duration, volume) {
     if (!enabled) return;
     const c = init(); if (!c) return;
-    const bufferSize = c.sampleRate * duration;
-    const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+    const bs = c.sampleRate * duration;
+    const buffer = c.createBuffer(1, bs, c.sampleRate);
     const d = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) d[i] = Math.random() * 2 - 1;
+    for (let i = 0; i < bs; i++) d[i] = Math.random() * 2 - 1;
     const src = c.createBufferSource(); src.buffer = buffer;
     const gain = c.createGain();
     gain.gain.setValueAtTime(volume || 0.05, c.currentTime);
@@ -463,11 +428,7 @@ const Sound = (() => {
     src.connect(filter); filter.connect(gain); gain.connect(c.destination);
     src.start(); src.stop(c.currentTime + duration);
   }
-
   return {
-    enable() { enabled = true; },
-    disable() { enabled = false; },
-    isEnabled() { return enabled; },
     yes() { tone(523.25, 0.12, "sine", 0.09, 0); tone(659.25, 0.18, "sine", 0.09, 0.08); },
     no() { tone(329.63, 0.12, "sine", 0.07, 0); tone(261.63, 0.18, "sine", 0.07, 0.08); },
     how() { tone(392, 0.15, "sine", 0.08, 0); },
@@ -481,7 +442,6 @@ const Sound = (() => {
     error() { tone(220, 0.15, "square", 0.05, 0); tone(165, 0.2, "square", 0.05, 0.12); },
     copy() { tone(880, 0.08, "sine", 0.08, 0); tone(1174.66, 0.15, "sine", 0.08, 0.06); },
     ping() { tone(660, 0.1, "sine", 0.08, 0); },
-    // نغمة "صلي على النبي" — نغمة روحانية هادئة
     salat() {
       tone(392, 0.2, "sine", 0.08, 0);
       tone(523.25, 0.25, "sine", 0.08, 0.15);
@@ -492,7 +452,7 @@ const Sound = (() => {
 })();
 
 /* ============================================================
-   4) النطق (Speech Synthesis) — لـ "صلي على النبي"
+   3) النطق (Speech Synthesis)
    ============================================================ */
 function speakSalat() {
   if (!("speechSynthesis" in window)) return;
@@ -503,7 +463,6 @@ function speakSalat() {
     utter.rate = 0.85;
     utter.pitch = 1.0;
     utter.volume = 1.0;
-    // اختيار صوت عربي لو متاح
     const voices = window.speechSynthesis.getVoices();
     const arabicVoice = voices.find(v => v.lang && v.lang.startsWith("ar"));
     if (arabicVoice) utter.voice = arabicVoice;
@@ -512,7 +471,7 @@ function speakSalat() {
 }
 
 /* ============================================================
-   5) أدوات
+   4) أدوات
    ============================================================ */
 function toast(msg){
   const t = document.getElementById("toast");
@@ -529,7 +488,7 @@ function firstChar(name){
 }
 
 /* ============================================================
-   6) Confetti
+   5) Confetti
    ============================================================ */
 function launchConfetti(){
   const colors = ["#10b981", "#34d399", "#6ee7b7", "#3b82f6", "#8b5cf6", "#ec4899", "#f59e0b"];
@@ -547,21 +506,24 @@ function launchConfetti(){
 }
 
 /* ============================================================
-   7) مودال "صلي على النبي"
+   6) مودال "صلي على النبي" — بدون زر، بيقفل تلقائيًا
    ============================================================ */
+let salatTimer = null;
 function showSalat() {
-  document.getElementById("salatModal").classList.add("show");
+  const modal = document.getElementById("salatModal");
+  modal.classList.add("show");
   Sound.salat();
-  // محاولة النطق بعد ثانية (بعد ما الصوت الموسيقي يبدأ)
   setTimeout(() => speakSalat(), 600);
+  clearTimeout(salatTimer);
+  salatTimer = setTimeout(() => closeSalat(), 4500);
 }
 function closeSalat() {
   document.getElementById("salatModal").classList.remove("show");
-  Sound.ping();
+  clearTimeout(salatTimer);
 }
 
 /* ============================================================
-   8) التحميل
+   7) التحميل
    ============================================================ */
 async function load(){
   try {
@@ -576,13 +538,14 @@ async function load(){
   } catch (e) {
     document.getElementById("app").innerHTML = `
       <h2>حصل خطأ 😕</h2>
-      <p>${escapeHtml(e.message)}</p>
+      <p style="color:#c00;font-weight:700">${escapeHtml(e.message)}</p>
+      <p style="font-size:13px;color:#666">لو المشكلة مستمرة، تأكد إن Apps Script منشور "Anyone" ومتعمل New version.</p>
       <button class="main" onclick="load()">حاول تاني</button>`;
   }
 }
 
 /* ============================================================
-   9) الرئيسية
+   8) الرئيسية
    ============================================================ */
 function showHome(){
   let html = `
@@ -613,7 +576,7 @@ function showHome(){
 }
 
 /* ============================================================
-   10) إنشاء صفحة
+   9) إنشاء صفحة
    ============================================================ */
 async function createPerson(){
   const name = document.getElementById("newName").value.trim();
@@ -627,20 +590,22 @@ async function createPerson(){
   }
 
   try {
-    Sound.swipe();
-    await fetch(URL, {
+    Sound.whoosh();
+    const res = await fetch(URL, {
       method: "POST",
       body: JSON.stringify({ key: KEY, type: "person", name, photo: "" })
     });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || "فشل إنشاء الصفحة");
     location.search = "?name=" + encodeURIComponent(name);
   } catch (e) {
     Sound.error();
-    toast("حصل خطأ، جرب تاني");
+    toast("خطأ: " + (e.message || "جرب تاني"));
   }
 }
 
 /* ============================================================
-   11) صفحة الشخص
+   10) صفحة الشخص
    ============================================================ */
 function showPerson(){
   const replies = data.replies.filter(r => r.to === me);
@@ -705,7 +670,7 @@ function showPerson(){
 }
 
 /* ============================================================
-   12) اختيار
+   11) اختيار
    ============================================================ */
 function choose(i, val, btn){
   answers[SINS[i]] = { value: val, how: "" };
@@ -713,12 +678,10 @@ function choose(i, val, btn){
   btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
   btn.classList.add("selected");
 
-  // صوت حسب الاختيار
   if (val === "مسامحك") Sound.yes();
   else if (val === "مش مسامحك") Sound.no();
   else if (val === "هقولك ازاي") Sound.how();
 
-  // إظهار/إخفاء خانة "إزاي"
   const howBox = document.getElementById("how-" + i);
   const howText = document.getElementById("how-text-" + i);
 
@@ -734,7 +697,7 @@ function choose(i, val, btn){
 }
 
 /* ============================================================
-   13) إرسال
+   12) إرسال
    ============================================================ */
 async function sendReply(btn){
   const from = document.getElementById("from").value.trim();
@@ -742,7 +705,6 @@ async function sendReply(btn){
   if (from.length < 2) { Sound.error(); return toast("الاسم قصير جدًا"); }
   if (!Object.keys(answers).length) { Sound.error(); return toast("اختار حاجة الأول"); }
 
-  // التحقق من خانات "إزاي"
   for (const [k, v] of Object.entries(answers)) {
     if (v.value === "هقولك ازاي") {
       const idx = SINS.indexOf(k);
@@ -780,11 +742,10 @@ async function sendReply(btn){
     launchConfetti();
     Sound.success();
     toast("وصل، شكرًا ليك 💚");
-    // إظهار مودال "صلي على النبي" بعد الإرسال
     setTimeout(() => showSalat(), 800);
   } catch (e) {
     Sound.error();
-    toast(e.message || "حصل خطأ، جرب تاني");
+    toast("خطأ: " + (e.message || "جرب تاني"));
   } finally {
     btn.disabled = false;
     btn.textContent = oldText;
@@ -792,7 +753,7 @@ async function sendReply(btn){
 }
 
 /* ============================================================
-   14) نسخ اللينك
+   13) نسخ اللينك
    ============================================================ */
 async function copyLink(){
   try {
@@ -805,9 +766,8 @@ async function copyLink(){
 }
 
 /* ============================================================
-   15) بدء
+   14) بدء
    ============================================================ */
-// تحميل أصوات النطق مسبقاً (بعض المتصفحات بتحتاج تفاعل)
 if ("speechSynthesis" in window) {
   window.speechSynthesis.getVoices();
 }

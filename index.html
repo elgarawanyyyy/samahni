@@ -4,1005 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6f0">
+<meta name="referrer" content="no-referrer">
 <title>سامحني | Positive Energy</title>
-
-<meta http-equiv="Content-Security-Policy"
-content="default-src 'self';
-script-src 'self' 'unsafe-inline';
-style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-font-src https://fonts.gstatic.com;
-img-src 'self' data:;
-connect-src https://script.google.com https://script.googleusercontent.com;
-frame-ancestors 'none';">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com;">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #faf6f0;
-  --card: #ffffff;
-  --item: #fdf9f3;
-  --brand: #d4845a;
-  --brand2: #b86a42;
-  --ink: #2a2118;
-  --muted: #7a6b5a;
-  --line: rgba(42,33,24,.09);
-  --danger: #c0625a;
-  --radius: 18px;
-}
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body {
-  font-family:"Cairo",system-ui,sans-serif;
-  background:var(--bg); color:var(--ink);
-  min-height:100vh; line-height:1.65;
-  -webkit-tap-highlight-color:transparent;
-}
-button,input,textarea { font:inherit; }
-button { cursor:pointer; }
-header { text-align:center; padding:25px 14px 12px; }
-.logo {
-  display:inline-block; color:var(--brand2); font-weight:900; font-size:19px;
-  padding:5px 17px; border-radius:999px;
-  background:rgba(212,132,90,.08); border:1px solid rgba(212,132,90,.22);
-  letter-spacing:.3px;
-}
-.tag { display:block; color:var(--muted); font-size:12px; margin-top:6px; }
-main { max-width:580px; margin:auto; padding:10px 13px 35px; }
-.card {
-  background:var(--card); border:1px solid var(--line); border-radius:22px;
-  padding:20px; box-shadow:0 12px 40px rgba(42,33,24,.08);
-  animation:appear .25s ease both;
-}
-@keyframes appear { from {opacity:0;transform:translateY(7px)} to {opacity:1;transform:translateY(0)} }
-h2 { font-size:22px; font-weight:900; margin-bottom:4px; }
-h3 { font-size:14px; color:var(--muted); margin:21px 0 10px; }
-p { color:var(--muted); font-size:13.5px; margin-bottom:13px; }
-input,textarea {
-  width:100%; padding:12px 14px; margin:6px 0;
-  border-radius:13px; border:1px solid var(--line);
-  background:var(--item); color:var(--ink); font-size:14px; outline:none;
-  transition:border-color .2s,box-shadow .2s,background .2s;
-}
-input:focus,textarea:focus {
-  border-color:var(--brand); background:#fff;
-  box-shadow:0 0 0 3px rgba(212,132,90,.15);
-}
-textarea { min-height:75px; resize:vertical; }
-.hint { font-size:11.5px; color:var(--muted); display:block; margin-bottom:7px; }
-button {
-  border:0; border-radius:12px; padding:9px 13px; font-size:13px; font-weight:800;
-  margin:3px 2px; transition:transform .15s,opacity .15s,background .15s;
-}
-button:active { transform:scale(.97); }
-button:disabled { opacity:.5; cursor:not-allowed; }
-.main {
-  width:100%; padding:13px; font-size:15px;
-  background:linear-gradient(135deg,#d4845a,#e8a878);
-  color:#fff; border-radius:14px; margin-top:9px;
-  box-shadow:0 4px 14px rgba(212,132,90,.35);
-}
-.main:hover { background:linear-gradient(135deg,#b86a42,#d4845a); }
-.ghost {
-  width:100%; padding:11px; background:var(--item); color:var(--ink);
-  border:1px solid var(--line); border-radius:14px; margin-top:7px;
-}
-.ghost:hover { background:#f5ede2; border-color:rgba(212,132,90,.35); }
-.yes { background:rgba(212,132,90,.14); color:#9a5a2f; border:1px solid rgba(212,132,90,.22); }
-.no { background:rgba(192,98,90,.10); color:#a94c44; border:1px solid rgba(192,98,90,.15); }
-.how { background:rgba(199,164,88,.16); color:#8a6f2e; border:1px solid rgba(199,164,88,.2); }
-.selected { outline:2px solid var(--brand2); outline-offset:1px; filter:brightness(1.08); }
-.q,.reply,.person {
-  background:var(--item); border:1px solid var(--line); border-radius:15px;
-  padding:12px 14px; margin:9px 0;
-}
-.q { padding:14px; margin:11px 0; transition:border-color .2s; }
-.q:hover { border-color:rgba(212,132,90,.32); }
-.q-title { font-size:14px; font-weight:800; margin-bottom:8px; color:var(--ink); line-height:1.7; }
-.person {
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  color:var(--ink); text-decoration:none; font-weight:700; font-size:13px;
-  transition:background .2s,border-color .2s,transform .18s;
-}
-.person:hover { border-color:rgba(212,132,90,.4); background:#fff; transform:translateY(-1px); }
-.person-name { display:flex; align-items:center; gap:9px; min-width:0; }
-.person-name span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.person-letter {
-  width:34px; height:34px; border-radius:11px;
-  background:rgba(212,132,90,.14); border:1px solid rgba(212,132,90,.28);
-  color:var(--brand2); display:grid; place-items:center; flex-shrink:0; font-weight:900;
-}
-.pill {
-  font-size:11px; padding:4px 9px; border-radius:999px;
-  background:rgba(212,132,90,.13); color:var(--brand2); white-space:nowrap;
-}
-.avatar {
-  width:70px; height:70px; border-radius:50%;
-  background:rgba(212,132,90,.14); border:1px solid rgba(212,132,90,.28);
-  color:var(--brand2); font-size:28px; font-weight:900;
-  display:grid; place-items:center; margin:0 auto 12px;
-}
-.how-box { display:none; margin-top:8px; }
-.how-box.show { display:block; animation:appear .18s ease; }
-.who { font-weight:800; color:var(--brand2); font-size:14px; }
-.meta { font-size:12px; color:var(--muted); margin-top:3px; }
-.msg {
-  font-size:13px; margin-top:7px; padding-top:7px; border-top:1px solid var(--line);
-  white-space:pre-wrap; overflow-wrap:anywhere; color:#5a4a38; line-height:1.85;
-}
-.empty {
-  text-align:center; color:var(--muted); padding:20px 12px;
-  border:1px dashed rgba(212,132,90,.3); border-radius:13px; font-size:13px;
-}
-.back {
-  display:inline-block; margin-top:17px; color:var(--brand2);
-  text-decoration:none; font-weight:800; font-size:13px; cursor:pointer;
-}
-.back:hover { color:var(--brand); }
-.toast {
-  position:fixed; bottom:calc(16px + env(safe-area-inset-bottom));
-  left:50%; transform:translateX(-50%);
-  background:var(--ink); color:#fff; border:1px solid var(--brand);
-  padding:10px 18px; border-radius:999px; font-size:12px; font-weight:800;
-  display:none; z-index:90; max-width:90%; text-align:center;
-  box-shadow:0 8px 25px rgba(42,33,24,.22);
-}
-.toast.show { display:block; animation:appear .2s ease; }
-.modal {
-  position:fixed; inset:0; background:rgba(42,33,24,.55);
-  display:none; place-items:center; padding:16px; z-index:100;
-  backdrop-filter:blur(4px);
-}
-.modal.show { display:grid; }
-.modal-box {
-  background:var(--card); border:1px solid rgba(212,132,90,.3);
-  border-radius:21px; padding:25px; text-align:center;
-  max-width:360px; width:100%; animation:appear .2s ease;
-  box-shadow:0 15px 45px rgba(42,33,24,.25);
-}
-footer { text-align:center; color:var(--muted); font-size:11px; padding:12px 0 25px; }
-.loading {
-  display:flex; flex-direction:column; align-items:center; gap:12px;
-  padding:40px 10px; color:var(--muted); font-size:13px;
-}
-.spinner {
-  width:25px; height:25px; border:2px solid rgba(212,132,90,.2);
-  border-top-color:var(--brand); border-radius:50%;
-  animation:spin .7s linear infinite;
-}
-@keyframes spin { to {transform:rotate(360deg)} }
-.count-label { color:var(--brand2); font-weight:900; }
-@media(max-width:380px) {
-  .card {padding:15px}
-  .q button {font-size:11px;padding:8px 9px}
-  h2 {font-size:20px}
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
-}
-
-header { padding: 27px 14px 15px; }
-.logo {
-  color: var(--brand2); background: transparent; border: 0;
-  border-bottom: 1px solid rgba(212,132,90,.35); border-radius: 0;
-  padding: 0 4px 5px; letter-spacing: .15px; font-size: 18px;
-}
-.tag { margin-top: 8px; font-size: 12px; color: var(--muted); }
-.sound-toggle {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  margin: 12px auto 0; padding: 7px 12px;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: var(--card); color: var(--ink); font-size: 11px; font-weight: 700;
-  transition: background .18s, border-color .18s, color .18s;
-}
-.sound-toggle:hover { background: var(--item); border-color: rgba(212,132,90,.35); }
-.sound-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--brand); box-shadow: 0 0 0 3px rgba(212,132,90,.15);
-}
-.sound-toggle[aria-pressed="false"] .sound-dot { background: #c9b8a5; box-shadow: none; }
-main { padding-top: 8px; }
-.card {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 23px; padding: 21px;
-  box-shadow: 0 9px 28px rgba(42,33,24,.08);
-}
-h2 { color: var(--ink); letter-spacing: -.35px; }
-h3 { color: #5a4a38; font-weight: 800; }
-p { color: var(--muted); line-height: 1.85; }
-input, textarea {
-  background: var(--item); border: 1px solid var(--line);
-  color: var(--ink); border-radius: 13px;
-  transition: border-color .18s, background .18s, box-shadow .18s;
-}
-input::placeholder, textarea::placeholder { color: #a89680; }
-input:focus, textarea:focus {
-  border-color: var(--brand); background: #fff;
-  box-shadow: 0 0 0 3px rgba(212,132,90,.15);
-}
-button {
-  border-radius: 13px;
-  transition: transform .16s ease, background .18s, border-color .18s, opacity .18s;
-}
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--brand2); outline-offset: 3px;
-}
-.main {
-  background: linear-gradient(135deg, #d4845a, #e8a878);
-  color: #fff; font-weight: 900;
-  box-shadow: 0 4px 14px rgba(212,132,90,.35);
-}
-.main:hover { background: linear-gradient(135deg, #b86a42, #d4845a); }
-.ghost { background: var(--item); border: 1px solid var(--line); color: var(--ink); }
-.ghost:hover { background: #f5ede2; border-color: rgba(212,132,90,.35); }
-.yes { background: rgba(212,132,90,.14); color: #9a5a2f; border: 1px solid rgba(212,132,90,.22); }
-.no { background: rgba(192,98,90,.10); color: #a94c44; border: 1px solid rgba(192,98,90,.15); }
-.how { background: rgba(199,164,88,.16); color: #8a6f2e; border: 1px solid rgba(199,164,88,.2); }
-.selected { outline: 2px solid var(--brand2); outline-offset: 1px; filter: brightness(1.08); }
-.q, .reply, .person { background: var(--item); border: 1px solid var(--line); border-radius: 15px; }
-.q { padding: 14px; margin: 11px 0; }
-.q:hover { border-color: rgba(212,132,90,.32); }
-.q-title { color: var(--ink); line-height: 1.7; }
-.person {
-  padding: 12px 13px;
-  transition: background .18s, border-color .18s, transform .18s;
-}
-.person:hover { border-color: rgba(212,132,90,.4); background: #fff; transform: translateY(-1px); }
-.person-letter, .avatar {
-  background: rgba(212,132,90,.14); border: 1px solid rgba(212,132,90,.28);
-  color: var(--brand2);
-}
-.pill { background: rgba(212,132,90,.13); color: var(--brand2); }
-.who, .count-label { color: var(--brand2); }
-.meta, .hint { color: var(--muted); }
-.msg { border-top: 1px solid var(--line); color: #5a4a38; line-height: 1.85; }
-.empty { border: 1px dashed rgba(212,132,90,.3); color: var(--muted); }
-.back { color: var(--brand2); }
-.back:hover { color: var(--brand); }
-.toast {
-  background: var(--ink); color: #fff; border: 1px solid var(--brand);
-  box-shadow: 0 8px 25px rgba(42,33,24,.22);
-}
-.modal { background: rgba(42,33,24,.55); backdrop-filter: blur(4px); }
-.modal-box {
-  background: var(--card); border: 1px solid rgba(212,132,90,.3);
-  box-shadow: 0 15px 45px rgba(42,33,24,.25);
-}
-.modal-box button { color: var(--ink); }
-.spinner { border-color: rgba(212,132,90,.2); border-top-color: var(--brand); }
-footer { color: var(--muted); }
-@media (hover:none) { .person:hover { transform: none; } }
-@media(max-width:380px) {
-  .card { padding: 16px; }
-  .sound-toggle { margin-top: 10px; }
-}
-
-.my-page-btn {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  background: rgba(212,132,90,.14); border: 1px solid rgba(212,132,90,.35);
-  border-radius: 15px; padding: 12px 14px; margin: 9px 0;
-  color: var(--ink); text-decoration: none; font-weight: 900; font-size: 13px;
-  transition: background .18s, border-color .18s, transform .18s;
-}
-.my-page-btn:hover {
-  background: rgba(212,132,90,.2); border-color: rgba(212,132,90,.5);
-  transform: translateY(-1px);
-}
-.my-page-btn .arrow { color: var(--brand2); font-weight: 900; font-size: 16px; }
-
-.delete-btn {
-  width: 100%; padding: 11px;
-  background: rgba(192,98,90,.08); color: #a94c44;
-  border: 1px solid rgba(192,98,90,.3); border-radius: 14px;
-  margin-top: 14px; font-weight: 800; font-size: 13px;
-  transition: background .18s, border-color .18s;
-}
-.delete-btn:hover { background: rgba(192,98,90,.15); border-color: rgba(192,98,90,.5); }
-
-.pe-promo {
-  background: rgba(212,132,90,.08);
-  border: 1px solid rgba(212,132,90,.25);
-  border-radius: 14px;
-  padding: 14px;
-  margin-top: 14px;
-  text-align: center;
-  animation: appear .3s ease;
-}
-.pe-promo .pe-icon { font-size: 28px; margin-bottom: 6px; }
-.pe-promo .pe-text {
-  font-size: 13px; color: var(--ink); line-height: 1.7;
-  font-weight: 700; margin-bottom: 10px;
-}
-.pe-promo .pe-text strong { color: var(--brand2); }
-.pe-promo .pe-actions {
-  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-  margin-top: 10px;
-}
-.pe-promo .pe-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: linear-gradient(135deg, #d4845a, #e8a878);
-  color: #fff; text-decoration: none;
-  padding: 10px 20px; border-radius: 999px;
-  font-size: 13px; font-weight: 900;
-  box-shadow: 0 4px 14px rgba(212,132,90,.35);
-  transition: transform .15s, box-shadow .15s;
-}
-.pe-promo .pe-btn:hover {
-  transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212,132,90,.45);
-}
-.pe-promo .pe-btn .play-icon { font-size: 15px; }
-.pe-promo .pe-btn-wa {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  color: #fff; text-decoration: none;
-  padding: 10px 20px; border-radius: 999px;
-  font-size: 13px; font-weight: 900;
-  box-shadow: 0 4px 14px rgba(37,211,102,.35);
-  transition: transform .15s, box-shadow .15s;
-}
-.pe-promo .pe-btn-wa:hover {
-  transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,.45);
-}
+:root{--card:#fff;--item:#fdf9f3;--brand:#d4845a;--brand2:#a85c36;--ink:#2a2118;--muted:#7a6b5a;--line:rgba(42,33,24,.11)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:#faf6f0;color:var(--ink);line-height:1.7}
+button,input,textarea{font:inherit}
+header{text-align:center;padding:24px 14px 12px;color:var(--brand2);font-weight:900}
+header button{display:block;margin:8px auto 0;font-size:11px}
+main{max-width:580px;margin:auto;padding:0 13px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+h2{font-size:21px}h3{font-size:15px;margin:20px 0 8px}
+p,.hint{color:var(--muted);font-size:13px;margin-bottom:10px}.hint{display:block;font-size:11.5px}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid var(--line);border-radius:13px;background:var(--item);color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:3px 2px;font-size:13px;font-weight:700;background:var(--item);color:var(--ink)}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.main,.ghost,.delete-btn{width:100%;padding:12px;margin-top:8px}
+.main{background:var(--brand2);color:#fff;border:0;font-size:15px}
+.delete-btn{color:#a94c44;border-color:#d9a7a2;margin-top:16px}
+.yes{color:#8a4f27}.no{color:#a94c44}.how{color:#80662a}
+.q button.selected{background:var(--ink);color:#fff}
+.q,.reply{background:var(--item);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}
+.q-title,.who{font-weight:900;font-size:14px;margin-bottom:6px}
+.how-box{display:none}.how-box.show{display:block}
+.msg{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.empty{text-align:center;color:var(--muted);border:1px dashed var(--brand);border-radius:13px;padding:18px;font-size:13px}
+.avatar{width:66px;height:66px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:26px;font-weight:900;background:#f6e7dc;color:var(--brand2)}
+.pe-promo{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;text-align:center;font-size:13px}
+.pe-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.pe-actions a{padding:8px 15px;border-radius:999px;text-decoration:none;font-weight:700;background:#f6e7dc;color:var(--brand2)}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));inset-inline:5%;background:var(--ink);color:#fff;padding:10px;border-radius:14px;text-align:center;font-size:13px;display:none;z-index:9}
+.toast.show{display:block}
+.modal{position:fixed;inset:0;background:rgba(42,33,24,.55);display:none;place-items:center;padding:16px;z-index:10}
+.modal.show{display:grid}
+.modal-box{background:var(--card);border-radius:21px;padding:24px;text-align:center;max-width:360px;width:100%}
+.spinner{width:25px;height:25px;margin:20px auto 8px;border:2px solid #eedbce;border-top-color:var(--brand);border-radius:50%;animation:spin .7s linear infinite}
+.loading{text-align:center}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">Positive Energy</div>
-  <span class="tag">سامحني • مساحة للكلام من القلب</span>
-  <button class="sound-toggle" id="soundToggle" type="button"
-          aria-pressed="true" aria-label="إيقاف الأصوات">
-    <span class="sound-dot" aria-hidden="true"></span>
-    <span id="soundToggleText">الصوت يعمل</span>
-  </button>
-</header>
-
-<main>
-  <div class="card" id="app">
-    <div class="loading">
-      <div class="spinner"></div>
-      جاري التحميل...
-    </div>
-  </div>
-</main>
-
-<footer>Positive Energy</footer>
-
-<div class="toast" id="toast"></div>
-
-<div class="modal" id="salatModal">
-  <div class="modal-box">
-    <div style="font-size:38px">🕌</div>
-    <div style="font-size:19px;font-weight:900;color:var(--brand2);margin:8px 0">
-      صلي على سيدنا محمد ﷺ
-    </div>
-    <div style="font-size:14px">
-      اللهم صلِّ وسلِّم على سيدنا محمد
-      <br>
-      وعلى آله وصحبه أجمعين
-    </div>
-    <button class="ghost" style="margin-top:14px" id="closeModalBtn">
-      إغلاق
-    </button>
-  </div>
-</div>
-
+<header>Positive Energy<button id="soundToggle" type="button"></button></header>
+<main><div class="card" id="app">جاري التحميل...</div></main>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="salatModal"><div class="modal-box">
+  <h2>صلي على سيدنا محمد ﷺ</h2>
+  <p>اللهم صلِّ وسلِّم على سيدنا محمد وعلى آله وصحبه أجمعين</p>
+  <button class="ghost" id="closeModalBtn">إغلاق</button>
+</div></div>
 <script>
 "use strict";
-
-const API_URL =
-"https://script.google.com/macros/s/AKfycbxEZESDmyPY7xixQEWZTU8PAa9sfpPS8-2JAFR1CqV1Uqy3_Nrr7mcKvpJd32kNpL0rrQ/exec";
-
+const API_URL = "https://script.google.com/macros/s/AKfycbxEZESDmyPY7xixQEWZTU8PAa9sfpPS8-2JAFR1CqV1Uqy3_Nrr7mcKvpJd32kNpL0rrQ/exec";
 const API_KEY = "PE_2025_Samahni_7xK9mQ2vLp4nR8wT";
-
-const CACHE_KEY = "pe_samahni_lite_v2";
-const CACHE_DURATION = 30000;
-const PAGE_SIZE = 25;
-const MY_NAME_KEY = "pe_samahni_my_name";
-
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.positiveenergy.studentcompanion&pcampaignid=web_share";
 const WHATSAPP_URL = "https://whatsapp.com/channel/0029Vat0XLTHbFV84STYwG35";
-
-const SINS = [
-  "لو اغتبتك", "لو زعلتك بكلمة", "لو قصرت معاك",
-  "لو وعدتك وماعملتش", "لو أخدت حاجة ونسيت أرجعها", "لو ظلمتك"
-];
-
+const SINS = ["لو اغتبتك","لو زعلتك بكلمة","لو قصرت معاك","لو وعدتك وماعملتش","لو أخدت حاجة ونسيت أرجعها","لو ظلمتك"];
 const app = document.getElementById("app");
 const modal = document.getElementById("salatModal");
+function load(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+function store(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
 
-function getMyName() { return localStorage.getItem(MY_NAME_KEY) || ""; }
-function setMyName(name) { localStorage.setItem(MY_NAME_KEY, name); }
-function clearMyName() { localStorage.removeItem(MY_NAME_KEY); }
-
-const SOUND_STORAGE_KEY = "pe_samahni_sound_v1";
-let soundEnabled = localStorage.getItem(SOUND_STORAGE_KEY) !== "off";
-let audioContext = null;
-
-function syncSoundToggle() {
-  const toggle = document.getElementById("soundToggle");
-  const label = document.getElementById("soundToggleText");
-  if (!toggle || !label) return;
-  toggle.setAttribute("aria-pressed", String(soundEnabled));
-  toggle.setAttribute("aria-label", soundEnabled ? "إيقاف الأصوات" : "تشغيل الأصوات");
-  label.textContent = soundEnabled ? "الصوت يعمل" : "الصوت مغلق";
-}
-
-function playSound(kind = "tap") {
-  if (!soundEnabled) return;
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtx) return;
-  try {
-    if (!audioContext) audioContext = new AudioCtx();
-    if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
-    const now = audioContext.currentTime;
-    const note = (frequency, delay, duration, volume, wave = "sine") => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = wave;
-      oscillator.frequency.setValueAtTime(frequency, now + delay);
-      oscillator.frequency.exponentialRampToValueAtTime(Math.max(90, frequency * 0.82), now + delay + duration);
-      gain.gain.setValueAtTime(0.0001, now + delay);
-      gain.gain.exponentialRampToValueAtTime(volume, now + delay + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + duration);
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-      oscillator.start(now + delay);
-      oscillator.stop(now + delay + duration + 0.025);
-    };
-    if (kind === "success") {
-      note(523.25, 0, 0.19, 0.035, "sine");
-      note(659.25, 0.12, 0.23, 0.027, "sine");
-    } else if (kind === "warm") {
-      note(440, 0, 0.16, 0.024, "triangle");
-      note(554.37, 0.08, 0.18, 0.018, "sine");
-    } else if (kind === "pencil") {
-      note(330, 0, 0.055, 0.018, "triangle");
-    } else if (kind === "copy") {
-      note(740, 0, 0.065, 0.018, "sine");
-    } else {
-      note(390, 0, 0.045, 0.014, "triangle");
-    }
-  } catch (error) {}
-}
-
+let soundOn = load("pe_samahni_sound_v1") !== "off", audio;
 const soundToggle = document.getElementById("soundToggle");
-syncSoundToggle();
-soundToggle?.addEventListener("click", () => {
-  soundEnabled = !soundEnabled;
-  localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? "on" : "off");
-  syncSoundToggle();
-  if (soundEnabled) playSound("warm");
-});
-
-let state = { people: [], replyCounts: {} };
-let currentPerson = null;
-let currentReplies = [];
-let totalReplies = 0;
-let hasMoreReplies = false;
-let replyOffset = 0;
-let answers = {};
-let showAllPeople = false;
-let loadingMore = false;
-let personRequestId = 0;
-
-const esc = value =>
-  String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-
-const first = value => [...String(value || "?")][0] || "?";
-
-function toast(message) {
-  const element = document.getElementById("toast");
-  element.textContent = message;
-  element.classList.add("show");
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => element.classList.remove("show"), 2300);
-}
-
-function openSalat() {
-  modal.classList.add("show");
-  clearTimeout(openSalat.timer);
-  openSalat.timer = setTimeout(() => modal.classList.remove("show"), 3500);
-}
-document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("show");
-modal.onclick = event => { if (event.target === modal) modal.classList.remove("show"); };
-
-function saveHomeCache() {
-  try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time:Date.now(), state })); } catch(e) {}
-}
-function readHomeCache() {
+const syncSound = () => soundToggle.textContent = soundOn ? "الصوت يعمل" : "الصوت مغلق";
+soundToggle.onclick = () => { soundOn = !soundOn; store("pe_samahni_sound_v1", soundOn ? "on" : "off"); syncSound(); playSound("warm"); };
+syncSound();
+function playSound(kind) {
+  if (!soundOn) return;
   try {
-    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-    if (!cached || !cached.state || !cached.time) return false;
-    if (Date.now() - cached.time > CACHE_DURATION) return false;
-    state = cached.state;
-    return true;
-  } catch(e) { return false; }
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    const osc = audio.createOscillator(), gain = audio.createGain(), t = audio.currentTime;
+    osc.frequency.value = { success:620, warm:480, copy:740 }[kind] || 390;
+    gain.gain.setValueAtTime(0.03, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+    osc.connect(gain); gain.connect(audio.destination);
+    osc.start(t); osc.stop(t + 0.2);
+  } catch(e) {}
+}
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const first = v => [...String(v || "?")][0];
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message; el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 3000);
+}
+function openSalat() { modal.classList.add("show"); }
+document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("show");
+const OWNER_KEY = "pe_samahni_owner_v1";
+let owner = null;
+try { owner = JSON.parse(load(OWNER_KEY) || "null"); } catch(e) {}
+let person = null, replies = [], total = 0, answers = {}, requestId = 0;
+
+function setOwner(value) {
+  owner = value;
+  store(OWNER_KEY, JSON.stringify(value));
 }
 
-function fetchWithTimeout(url, options = {}, ms = 12000) {
+async function api(url, options) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
-  return fetch(url, { ...options, signal:controller.signal }).finally(() => clearTimeout(timer));
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(url, { ...options, signal:controller.signal });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    if (!data.ok) throw Object.assign(new Error(data.error || "فشل الطلب"), { server:true, notFound:data.notFound });
+    return data;
+  } catch(error) {
+    if (error.server) throw error;
+    throw new Error("مشكلة في الاتصال، حاول تاني");
+  } finally { clearTimeout(timer); }
+}
+const apiPost = data => api(API_URL, { method:"POST", body:JSON.stringify({ key:API_KEY, ...data }) });
+
+const pageName = () => new URLSearchParams(location.search).get("name");
+const shareLink = () => location.origin + location.pathname + "?name=" + encodeURIComponent(person.name);
+const isMine = () => !!(owner && person && owner.name === person.name);
+
+function go(name) {
+  history.pushState({}, "", location.pathname + (name ? "?name=" + encodeURIComponent(name) : ""));
+  route();
 }
 
-async function apiGet(params) {
-  const query = new URLSearchParams({ key:API_KEY, ...params });
-  const response = await fetchWithTimeout(API_URL + "?" + query.toString());
-  if (!response.ok) throw new Error("HTTP " + response.status);
-  const data = await response.json();
-  if (data.ok === false || data.error) throw new Error(data.error || "حدث خطأ");
-  return data;
-}
+const myLink = () => owner
+  ? `<button class="ghost" data-act="mine">ارجع لصفحتي (${esc(owner.name)})</button>` : "";
 
-async function apiPost(data) {
-  const response = await fetchWithTimeout(API_URL, {
-    method:"POST",
-    body:JSON.stringify({ key:API_KEY, ...data })
-  });
-  if (!response.ok) throw new Error("HTTP " + response.status);
-  const result = await response.json();
-  if (!result.ok) throw new Error(result.error || "فشل الطلب");
-  return result;
-}
+const promo = `
+  <div class="pe-promo">
+    <div class="pe-text"><strong>علوم، تربية، ولا زراعة؟</strong><br>ملخصات Positive Energy بتلمّ لك المنهج وتوفّر وقتك.</div>
+    <div class="pe-actions">
+      <a class="pe-btn" href="${PLAY_STORE_URL}" target="_blank" rel="noopener">حمّل التطبيق وقيّمه</a>
+      <a class="pe-btn-wa" href="${WHATSAPP_URL}" target="_blank" rel="noopener">تابع قناة الواتساب</a>
+    </div>
+  </div>`;
 
-function getCurrentName() {
-  return new URLSearchParams(location.search).get("name");
-}
-
-function navigateHome() {
-  history.pushState({ page: "home" }, "", location.pathname);
-  currentPerson = null;
-  answers = {};
-  showAllPeople = false;
-  loadHome();
-}
-
-function navigatePerson(name) {
-  history.pushState({ page:"person", name }, "", location.pathname + "?name=" + encodeURIComponent(name));
-  answers = {};
-  loadPerson(name);
-}
-
-window.addEventListener("popstate", () => {
-  const name = getCurrentName();
-  if (name) { answers = {}; loadPerson(name); }
-  else { currentPerson = null; answers = {}; loadHome(); }
-});
-
-/* ===== HOME ===== */
 function renderHome() {
-  const query = document.getElementById("searchPeople")?.value || "";
-  const myName = getMyName();
-
-  // ✅ التحقق من الشيت مش من localStorage بس
-  const myPageExists = myName && state.people.some(p => p.name === myName);
-
-  const myPageBtn = myPageExists
-    ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
-         <span class="person-name">
-           <span class="person-letter">${esc(first(myName))}</span>
-           <span>صفحتي — ${esc(myName)}</span>
-         </span>
-         <span class="arrow">←</span>
-       </a>` : "";
-
-  const createSection = myPageExists
-    ? `<p style="color:var(--brand2);font-weight:800;margin-top:10px">
-         ✓ إنت عندك صفحة بالفعل: ${esc(myName)} — ادخل صفحتك من الزر فوق
-       </p>`
-    : `<input id="newName" placeholder="اسمك بالكامل" maxlength="60" autocomplete="name">
-       <span class="hint">* الاسم مطلوب</span>
-       <button class="main" data-act="create">اعمل صفحتي</button>`;
-
-  const people = state.people.filter(person =>
-    person.name.toLowerCase().includes(query.trim().toLowerCase())
-  );
-  const visible = showAllPeople ? people : people.slice(0, 30);
-
-  const items = visible.length
-    ? visible.map(person => `
-      <a class="person" href="?name=${encodeURIComponent(person.name)}" data-person="${esc(person.name)}">
-        <span class="person-name">
-          <span class="person-letter">${esc(first(person.name))}</span>
-          <span>${esc(person.name)}</span>
-        </span>
-        <span class="pill">${state.replyCounts[person.name] || 0} رد</span>
-      </a>`).join("")
-    : `<div class="empty">ملقيناش الاسم ده.</div>`;
-
-  const more = !showAllPeople && people.length > 30
-    ? `<button class="ghost" data-act="more-people">عرض الكل (${people.length})</button>` : "";
-
   app.innerHTML = `
     <h2>سامحني 🙏</h2>
-    <p>اعمل صفحتك أو ادخل صفحة حد تعرفه.</p>
-    ${myPageBtn}
-    ${createSection}
-    <h3>الناس <span class="count-label">(${state.people.length})</span></h3>
-    <input id="searchPeople" placeholder="ابحث عن اسم..." autocomplete="off">
-    <div id="peopleList">${items}</div>
-    ${more}
-  `;
+    <p>اعمل صفحتك، وابعت لينكها للي تعرفهم. ردودهم مش هيشوفها غيرك.</p>
+    ${owner
+      ? `<button class="main" data-act="mine">ادخل صفحتي (${esc(owner.name)})</button>`
+      : `<input id="newName" placeholder="اسمك اللي صحابك يعرفوك بيه" maxlength="60" autocomplete="name">
+         <button class="main" data-act="create">اعمل صفحتي</button>`}
+    ${promo}`;
 }
 
-app.addEventListener("input", event => {
-  if (event.target.id === "searchPeople") {
-    const query = event.target.value.trim().toLowerCase();
-    const list = document.getElementById("peopleList");
-    if (!list) return;
-    const filtered = state.people.filter(person =>
-      person.name.toLowerCase().includes(query)
-    );
-    list.innerHTML = filtered.length
-      ? filtered.map(person => `
-        <a class="person" href="?name=${encodeURIComponent(person.name)}" data-person="${esc(person.name)}">
-          <span class="person-name">
-            <span class="person-letter">${esc(first(person.name))}</span>
-            <span>${esc(person.name)}</span>
-          </span>
-          <span class="pill">${state.replyCounts[person.name] || 0} رد</span>
-        </a>`).join("")
-      : `<div class="empty">ملقيناش الاسم ده.</div>`;
-  }
-});
-
-/* ===== PERSON ===== */
-function renderPerson() {
-  if (!currentPerson) return;
-  const myName = getMyName();
-  const isMyPage = myName && myName === currentPerson.name;
-
-  const repliesHtml = currentReplies.length
-    ? currentReplies.map(reply => `
+function renderOwner() {
+  const list = replies.length
+    ? replies.map(r => `
       <div class="reply">
-        <div class="who">${esc(reply.from)}</div>
-        <div class="meta">${esc(reply.answer)}</div>
-        ${reply.message ? `<div class="msg">${esc(reply.message)}</div>` : ""}
+        <div class="who">${esc(r.from)}</div>
+        <div class="msg">${esc(r.answer.split(" | ").join("\n"))}</div>
+        ${r.message ? `<div class="msg">${esc(r.message)}</div>` : ""}
       </div>`).join("")
-    : `<div class="empty">لسه مفيش ردود.</div>`;
-
-  const questions = SINS.map((question, index) => {
-    const current = answers[question];
-    const isHow = current?.value === "هقولك ازاي";
-    return `
-      <div class="q" data-idx="${index}">
-        <div class="q-title">${esc(question)}</div>
-        <button class="yes ${current?.value === "مسامحك" ? "selected" : ""}" data-val="مسامحك">مسامحك</button>
-        <button class="no ${current?.value === "مش مسامحك" ? "selected" : ""}" data-val="مش مسامحك">مش مسامحك</button>
-        <button class="how ${isHow ? "selected" : ""}" data-val="هقولك ازاي">أقولك ازاي</button>
-        <div class="how-box ${isHow ? "show" : ""}" id="how-${index}">
-          <textarea id="how-text-${index}" placeholder="اكتب إزاي أعتذرلك..." maxlength="200">${esc(current?.how || "")}</textarea>
-        </div>
-      </div>`;
-  }).join("");
-
-  // ✅ التحقق من الشيت
-  const myPageExists = myName && state.people.some(p => p.name === myName);
-
-  const myPageBtn = (!isMyPage && myPageExists)
-    ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
-         <span class="person-name">
-           <span class="person-letter">${esc(first(myName))}</span>
-           <span>صفحتي — ${esc(myName)}</span>
-         </span>
-         <span class="arrow">←</span>
-       </a>` : "";
-
-  const createPageBtn = (!isMyPage && !myPageExists)
-    ? `<button class="main" data-act="create-from-person" style="margin-top:10px">
-         🙏 اعمل صفحتي إنت كمان
-       </button>` : "";
-
-  const deleteBtn = isMyPage
-    ? `<button class="delete-btn" data-act="delete">🗑 احذف صفحتي</button>` : "";
-
-  const pePromo = `
-    <div class="pe-promo">
-      <div class="pe-icon">📚</div>
-      <div class="pe-text">
-        <strong>علوم، تربية، ولا زراعة؟</strong><br>
-        ملخصات <strong>Positive Energy</strong> جاهزة تلمّلك المنهج وتوفّر وقتك.
-      </div>
-      <div class="pe-actions">
-        <a class="pe-btn" href="${PLAY_STORE_URL}" target="_blank" rel="noopener">
-          <span class="play-icon">▶</span>
-          حمّل التطبيق وقيّمه
-        </a>
-        <a class="pe-btn-wa" href="${WHATSAPP_URL}" target="_blank" rel="noopener">
-          <span>💬</span>
-          انضم لجروب الواتساب
-        </a>
-      </div>
-    </div>
-  `;
-
+    : `<div class="empty">لسه مفيش ردود. ابعت لينكك لصحابك.</div>`;
   app.innerHTML = `
-    <div class="avatar">${esc(first(currentPerson.name))}</div>
-    <h2 style="text-align:center">أنا ${esc(currentPerson.name)}</h2>
-    <p style="text-align:center">اختار اللي يريحك:</p>
-    <div id="questions">${questions}</div>
-    <input id="from" placeholder="اسمك بالكامل" maxlength="60" autocomplete="name">
-    <span class="hint">* مفيش رد مجهول</span>
+    <h2>أهلًا ${esc(person.name)}</h2>
+    <p>ابعت اللينك للي عاوزهم يسامحوك. الردود بتظهر ليك إنت بس.</p>
+    <button class="main" data-act="share">شارك لينكي</button>
+    <button class="ghost" data-act="recovery">انسخ لينك الاسترجاع السري</button>
+    <span class="hint">احفظه عندك ومتبعتوش لحد: بيرجّع صفحتك لو غيرت الموبايل أو مسحت المتصفح.</span>
+    <h3>الردود <span class="count-label">(${total})</span></h3>
+    ${list}
+    ${replies.length < total ? `<button class="ghost" data-act="more">حمّل ردود أكتر</button>` : ""}
+    <button class="ghost" data-act="refresh">حدّث الردود</button>
+    <button class="delete-btn" data-act="delete">احذف صفحتي</button>
+    ${promo}`;
+}
+
+function renderVisitor() {
+  const questions = SINS.map((q, i) => `
+    <div class="q" data-idx="${i}">
+      <div class="q-title">${esc(q)}</div>
+      <button class="yes" data-val="مسامحك">مسامحك</button>
+      <button class="no" data-val="مش مسامحك">مش مسامحك</button>
+      <button class="how" data-val="هقولك ازاي">أقولك ازاي</button>
+      <div class="how-box" id="how-${i}">
+        <textarea id="how-text-${i}" placeholder="اكتب أعتذر لك إزاي" maxlength="200"></textarea>
+      </div>
+    </div>`).join("");
+  app.innerHTML = `
+    <div class="avatar">${esc(first(person.name))}</div>
+    <h2 style="text-align:center">${esc(person.name)} بيقولك: سامحني</h2>
+    <p style="text-align:center">رد على اللي يخصك بس. ردك هيوصل لصاحب الصفحة لوحده.</p>
+    ${questions}
+    <input id="from" placeholder="اسمك" maxlength="60" autocomplete="name">
+    <span class="hint">الاسم مطلوب، مفيش رد مجهول.</span>
     <textarea id="msg" placeholder="رسالة إضافية (اختياري)" maxlength="300"></textarea>
-    <button class="main" data-act="send">ابعت</button>
-    <button class="ghost" data-act="copy">انسخ اللينك</button>
-    ${myPageBtn}
-    ${createPageBtn}
-    ${pePromo}
-    <h3>الردود <span class="count-label">(${totalReplies})</span></h3>
-    <div id="repliesList">${repliesHtml}</div>
-    ${hasMoreReplies ? `<button class="ghost" data-act="more-replies">تحميل المزيد من الردود</button>` : ""}
-    ${deleteBtn}
-    <a class="back" data-act="home">← كل الناس</a>
-  `;
+    <button class="main" data-act="send">ابعت ردي</button>
+    ${myLink()}
+    ${promo}`;
 }
 
-/* ===== LOAD HOME ===== */
-async function loadHome(force = false) {
-  currentPerson = null;
-  if (!force && readHomeCache()) {
-    renderHome();
-  } else {
-    app.innerHTML = `<div class="loading"><div class="spinner"></div>جاري تحميل الأشخاص...</div>`;
-  }
+function renderSent() {
+  app.innerHTML = `
+    <h2>وصل ردك 💚</h2>
+    <p>${esc(person.name)} بس اللي هيقدر يقراه.</p>
+    ${owner ? myLink() : `<button class="main" data-act="home">اعمل صفحتك إنت كمان</button>`}
+    ${promo}`;
+  window.scrollTo(0, 0);
+}
+
+function renderError(message, retry) {
+  app.innerHTML = `
+    <h2>معرفناش نفتح الصفحة</h2>
+    <p>${esc(message)}</p>
+    ${retry ? `<button class="main" data-act="retry">حاول تاني</button>` : ""}
+    <button class="ghost" data-act="home">الرئيسية</button>`;
+}
+
+const loading = () => { app.innerHTML = `<div class="loading"><div class="spinner"></div>جاري التحميل...</div>`; };
+
+async function fetchReplies(append) {
+  const data = await apiPost({ type:"inbox", name:owner.name, token:owner.token, offset:append ? replies.length : 0 });
+  replies = append ? replies.concat(data.replies) : data.replies;
+  total = data.total;
+}
+
+async function route() {
+  const id = ++requestId;
+  const name = pageName();
+  person = null; replies = []; total = 0; answers = {};
+  const key = new URLSearchParams(location.hash.slice(1)).get("key");
+  if (!name) return renderHome();
+  loading();
   try {
-    const data = await apiGet({ mode:"home" });
-    state = { people:data.people || [], replyCounts:data.replyCounts || {} };
-
-    // ✅ لو الاسم في localStorage لكن مش في الشيت → نمسحه
-    const myName = getMyName();
-    if (myName && !state.people.some(p => p.name === myName)) {
-      clearMyName();
+    if (key) {
+      // لينك الاسترجاع: نتأكد من الكود قبل ما نحفظه
+      await apiPost({ type:"inbox", name, token:key });
+      if (id !== requestId) return;
+      setOwner({ name, token:key });
+      history.replaceState({}, "", location.pathname + location.search);
     }
-
-    saveHomeCache();
-    if (!getCurrentName()) renderHome();
+    const url = API_URL + "?" + new URLSearchParams({ key:API_KEY, name });
+    const data = await api(url);
+    if (id !== requestId) return;
+    person = data.person;
+    if (!isMine()) return renderVisitor();
+    await fetchReplies(false);
+    if (id === requestId) renderOwner();
   } catch(error) {
-    if (!state.people.length) {
-      app.innerHTML = `
-        <h2>تعذر التحميل</h2>
-        <p>${esc(error.message)}</p>
-        <button class="main" data-act="retry-home">إعادة المحاولة</button>`;
-    } else {
-      toast("تعذر تحديث البيانات");
-    }
+    if (id !== requestId) return;
+    // صفحتي اتمسحت من السيرفر
+    if (error.notFound && owner && owner.name === name) setOwner(null);
+    renderError(error.message, !error.notFound);
   }
 }
 
-/* ===== LOAD PERSON ===== */
-async function loadPerson(name, offset = 0, append = false) {
-  const requestId = ++personRequestId;
-  const draft = append ? {
-    from: document.getElementById("from")?.value || "",
-    message: document.getElementById("msg")?.value || "",
-    how: Object.fromEntries(SINS.map((question, index) => [
-      index, document.getElementById("how-text-" + index)?.value || ""
-    ]))
-  } : null;
-
-  if (!append) {
-    currentPerson = null;
-    currentReplies = [];
-    totalReplies = 0;
-    replyOffset = 0;
-    hasMoreReplies = false;
-    app.innerHTML = `<div class="loading"><div class="spinner"></div>جاري تحميل الصفحة...</div>`;
-  }
-  if (append) loadingMore = true;
-
-  try {
-    const data = await apiGet({
-      mode:"person", name,
-      offset:String(offset), limit:String(PAGE_SIZE)
-    });
-    if (requestId !== personRequestId) return;
-    currentPerson = data.person;
-    totalReplies = data.total || 0;
-    hasMoreReplies = !!data.hasMore;
-    currentReplies = append ? currentReplies.concat(data.replies || []) : (data.replies || []);
-    replyOffset = currentReplies.length;
-    renderPerson();
-    if (append && draft) {
-      const fromInput = document.getElementById("from");
-      const messageInput = document.getElementById("msg");
-      if (fromInput) fromInput.value = draft.from;
-      if (messageInput) messageInput.value = draft.message;
-      Object.entries(draft.how).forEach(([index, value]) => {
-        const field = document.getElementById("how-text-" + index);
-        if (field) field.value = value;
-      });
-    }
-  } catch(error) {
-    if (requestId !== personRequestId) return;
-    toast("تعذر تحميل الصفحة — رجعناك للرئيسية");
-    navigateHome();
-  } finally {
-    loadingMore = false;
-  }
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); playSound("copy"); }
+  catch(e) { prompt("انسخ اللينك:", text); }
 }
 
-/* ===== CLICK EVENTS ===== */
-app.addEventListener("click", async event => {
-  const personLink = event.target.closest("a[data-person]");
-  if (personLink) {
-    event.preventDefault();
-    navigatePerson(personLink.dataset.person);
-    return;
-  }
+async function busy(button, task) {
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = "لحظة...";
+  try { await task(); }
+  catch(error) { toast(error.message); }
+  finally { button.disabled = false; button.textContent = label; }
+}
 
-  const question = event.target.closest(".q");
-  if (question) {
-    const button = event.target.closest("button[data-val]");
-    if (!button) return;
-    const index = Number(question.dataset.idx);
-    const value = button.dataset.val;
-    const key = SINS[index];
-    const previousHow = answers[key]?.how || "";
-    answers[key] = { value, how:value === "هقولك ازاي" ? previousHow : "" };
-    question.querySelectorAll("button[data-val]").forEach(item => item.classList.remove("selected"));
-    button.classList.add("selected");
-    playSound(value === "مسامحك" ? "warm" : value === "هقولك ازاي" ? "pencil" : "tap");
-    const box = document.getElementById("how-" + index);
-    box.classList.toggle("show", value === "هقولك ازاي");
-    if (value === "هقولك ازاي") document.getElementById("how-text-" + index)?.focus();
-    return;
-  }
-
-  const button = event.target.closest("button[data-act]");
+app.addEventListener("click", event => {
+  const button = event.target.closest("button");
   if (!button) return;
+  const question = button.closest(".q");
+  if (question) {
+    const i = Number(question.dataset.idx);
+    const value = button.dataset.val;
+    const same = answers[SINS[i]] === value;   // ضغطة تانية تلغي الاختيار
+    question.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+    if (same) delete answers[SINS[i]];
+    else { answers[SINS[i]] = value; button.classList.add("selected"); }
+    const showHow = !same && value === "هقولك ازاي";
+    document.getElementById("how-" + i).classList.toggle("show", showHow);
+    if (showHow) document.getElementById("how-text-" + i).focus();
+    playSound(value === "مسامحك" ? "warm" : "tap");
+    return;
+  }
+
   const action = button.dataset.act;
-
-  if (action === "home") { navigateHome(); return; }
-  if (action === "more-people") { showAllPeople = true; renderHome(); return; }
-  if (action === "more-replies") {
-    if (loadingMore || !currentPerson) return;
-    await loadPerson(currentPerson.name, replyOffset, true);
-    return;
+  if (action === "home") go();
+  if (action === "mine") go(owner.name);
+  if (action === "retry") route();
+  if (action === "share") {
+    const data = { title:"سامحني", text:"سامحني لو زعلتك في يوم", url:shareLink() };
+    if (navigator.share) navigator.share(data).catch(() => {});
+    else copy(data.url, "اتنسخ اللينك");
   }
-  if (action === "retry-home") { loadHome(true); return; }
-  if (action === "retry-person") {
-    const name = getCurrentName();
-    if (name) loadPerson(name);
-    return;
+  if (action === "recovery") copy(shareLink() + "#key=" + owner.token, "اتنسخ اللينك السري، احفظه عندك");
+  if (action === "more" || action === "refresh") {
+    busy(button, async () => { await fetchReplies(action === "more"); renderOwner(); });
   }
-
-  if (action === "copy") {
-    try {
-      await navigator.clipboard.writeText(location.href);
-      toast("اتنسخ اللينك");
-      playSound("copy");
-    } catch(error) {
-      prompt("انسخ اللينك:", location.href);
-    }
-    return;
-  }
-
-  if (action === "create-from-person") {
-    navigateHome();
-    setTimeout(() => {
-      const input = document.getElementById("newName");
-      if (input) {
-        input.focus();
-        input.scrollIntoView({ behavior:"smooth", block:"center" });
-      }
-    }, 300);
-    return;
-  }
-
-  if (action === "delete") {
-    const myName = getMyName();
-    if (!myName || !currentPerson || myName !== currentPerson.name) {
-      toast("مش مسموح تحذف صفحة حد تاني");
-      return;
-    }
-    if (!confirm("متأكد إنك عايز تحذف صفحتك وكل الردود اللي عليها؟")) return;
-    button.disabled = true;
-    button.textContent = "جاري الحذف...";
-    try {
-      await apiPost({ type:"delete", name:myName, owner:myName });
-      clearMyName();
-      sessionStorage.removeItem(CACHE_KEY);
+  if (action === "delete" && confirm("متأكد إنك عاوز تحذف صفحتك وكل ردودها؟")) {
+    busy(button, async () => {
+      await apiPost({ type:"delete", name:owner.name, token:owner.token });
+      setOwner(null);
       toast("اتحذفت صفحتك");
-      playSound("success");
-      navigateHome();
-    } catch(error) {
-      toast("خطأ: " + error.message);
-      button.disabled = false;
-      button.textContent = "🗑 احذف صفحتي";
-    }
-    return;
+      go();
+    });
   }
-
   if (action === "create") {
-    const myName = getMyName();
-    const myPageExists = myName && state.people.some(p => p.name === myName);
-
-    // ✅ لو الاسم في localStorage لكن مش في الشيت → نمسحه
-    if (myName && !myPageExists) {
-      clearMyName();
-    }
-
-    // ✅ لو الاسم في localStorage وفي الشيت → نمنعه
-    if (myPageExists) {
-      toast("إنت عندك صفحة بالفعل: " + myName);
-      setTimeout(() => navigatePerson(myName), 1500);
-      return;
-    }
-
-    const name = document.getElementById("newName")?.value.trim() || "";
-    if (name.length < 2) { toast("اكتب اسمك بشكل صحيح"); return; }
-    button.disabled = true;
-    button.textContent = "جاري إنشاء الصفحة...";
-    try {
-      await apiPost({ type:"person", name, photo:"" });
-      sessionStorage.removeItem(CACHE_KEY);
-      setMyName(name);
+    const name = document.getElementById("newName").value.trim();
+    if (name.length < 2) return toast("اكتب اسمك");
+    busy(button, async () => {
+      const data = await apiPost({ type:"person", name });
+      setOwner({ name:data.name, token:data.token });
       playSound("success");
-      navigatePerson(name);
-    } catch(error) {
-      toast("خطأ: " + error.message);
-      button.disabled = false;
-      button.textContent = "اعمل صفحتي";
-    }
-    return;
+      go(data.name);
+    });
   }
-
   if (action === "send") {
-    const from = document.getElementById("from")?.value.trim() || "";
-    if (from.length < 2) { toast("اكتب اسمك"); return; }
-    if (!Object.keys(answers).length) { toast("اختار حاجة الأول"); return; }
-    const preparedAnswers = [];
-    for (const [key, value] of Object.entries(answers)) {
-      if (value.value === "هقولك ازاي") {
-        const index = SINS.indexOf(key);
-        const text = (document.getElementById("how-text-" + index)?.value || "").trim();
-        if (!text) { toast("اكتب طريقة الاعتذار في: " + key); return; }
-        preparedAnswers.push(`${key}: ${value.value} (${text})`);
-      } else {
-        preparedAnswers.push(`${key}: ${value.value}`);
-      }
+    const from = document.getElementById("from").value.trim();
+    if (from.length < 2) return toast("اكتب اسمك");
+    if (!Object.keys(answers).length) return toast("اختار إجابة الأول");
+    const parts = [];
+    for (const [q, value] of Object.entries(answers)) {
+      if (value !== "هقولك ازاي") { parts.push(q + ": " + value); continue; }
+      const text = document.getElementById("how-text-" + SINS.indexOf(q)).value.trim();
+      if (!text) return toast("اكتب طريقة الاعتذار في: " + q);
+      parts.push(q + ": " + value + " (" + text.replace(/\|/g, "/") + ")");
     }
-    const answer = preparedAnswers.join(" | ");
-    const message = document.getElementById("msg")?.value.trim() || "";
-    button.disabled = true;
-    button.textContent = "جاري الإرسال...";
-    try {
-      await apiPost({ type:"reply", to:currentPerson.name, from, answer, message });
-      answers = {};
-      toast("وصل كلامك 💚");
+    const message = document.getElementById("msg").value.trim();
+    busy(button, async () => {
+      await apiPost({ type:"reply", to:person.name, from, answer:parts.join(" | "), message });
       playSound("success");
+      renderSent();
       openSalat();
-      await loadPerson(currentPerson.name);
-    } catch(error) {
-      toast("خطأ: " + error.message);
-      button.disabled = false;
-      button.textContent = "ابعت";
-    }
+    });
   }
 });
 
-async function init() {
-  const name = getCurrentName();
-  history.replaceState(
-    name ? { page:"person", name } : { page:"home" },
-    "",
-    location.href
-  );
-  if (name) await loadPerson(name);
-  else await loadHome();
-}
-
-init();
+window.addEventListener("popstate", route);
+window.addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>

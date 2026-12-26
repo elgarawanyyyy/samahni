@@ -1,411 +1,1252 @@
+
 <!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0c">
 <title>سامحني | Positive Energy</title>
+
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'self';
-               script-src 'self' 'unsafe-inline';
-               style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-               font-src https://fonts.gstatic.com;
-               img-src 'self' data:;
-               connect-src https://script.google.com https://script.googleusercontent.com;
-               frame-ancestors 'none';">
+content="default-src 'self';
+script-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+font-src https://fonts.gstatic.com;
+img-src 'self' data:;
+connect-src https://script.google.com https://script.googleusercontent.com;
+frame-ancestors 'none';">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-  :root {
-    --bg: #090a0c;
-    --card: #111622;
-    --item: #172033;
-    --brand: #10b981;
-    --brand-2: #34d399;
-    --ink: #f8fafc;
-    --muted: #94a3b8;
-    --line: rgba(148, 163, 184, .16);
+:root {
+  --bg:#090a0c;
+  --card:#111622;
+  --item:#172033;
+  --brand:#10b981;
+  --brand2:#34d399;
+  --ink:#f8fafc;
+  --muted:#94a3b8;
+  --line:rgba(148,163,184,.14);
+  --danger:#f87171;
+  --radius:18px;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:"Cairo",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  line-height:1.65;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button,input,textarea {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+header {
+  text-align:center;
+  padding:25px 14px 12px;
+}
+
+.logo {
+  display:inline-block;
+  color:var(--brand2);
+  font-weight:900;
+  font-size:19px;
+  padding:5px 17px;
+  border-radius:999px;
+  background:rgba(16,185,129,.09);
+  border:1px solid rgba(16,185,129,.24);
+  letter-spacing:.3px;
+}
+
+.tag {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+
+main {
+  max-width:580px;
+  margin:auto;
+  padding:10px 13px 35px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 12px 40px rgba(0,0,0,.15);
+  animation:appear .25s ease both;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(7px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+h2 {
+  font-size:22px;
+  font-weight:900;
+  margin-bottom:4px;
+}
+
+h3 {
+  font-size:14px;
+  color:var(--muted);
+  margin:21px 0 10px;
+}
+
+p {
+  color:var(--muted);
+  font-size:13.5px;
+  margin-bottom:13px;
+}
+
+input,textarea {
+  width:100%;
+  padding:12px 14px;
+  margin:6px 0;
+  border-radius:13px;
+  border:1px solid var(--line);
+  background:var(--item);
+  color:var(--ink);
+  font-size:14px;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+
+input:focus,textarea:focus {
+  border-color:var(--brand);
+  box-shadow:0 0 0 3px rgba(16,185,129,.09);
+}
+
+textarea {
+  min-height:75px;
+  resize:vertical;
+}
+
+.hint {
+  font-size:11.5px;
+  color:var(--muted);
+  display:block;
+  margin-bottom:7px;
+}
+
+button {
+  border:0;
+  border-radius:12px;
+  padding:9px 13px;
+  font-size:13px;
+  font-weight:800;
+  margin:3px 2px;
+  transition:transform .15s,opacity .15s,background .15s;
+}
+
+button:active {
+  transform:scale(.97);
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.main {
+  width:100%;
+  padding:13px;
+  font-size:15px;
+  background:var(--brand);
+  color:#052e16;
+  border-radius:14px;
+  margin-top:9px;
+}
+
+.ghost {
+  width:100%;
+  padding:11px;
+  background:var(--item);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:14px;
+  margin-top:7px;
+}
+
+.yes {
+  background:rgba(16,185,129,.14);
+  color:#6ee7b7;
+}
+
+.no {
+  background:rgba(248,113,113,.13);
+  color:#fca5a5;
+}
+
+.how {
+  background:rgba(251,191,36,.13);
+  color:#fde68a;
+}
+
+.selected {
+  outline:2px solid var(--brand2);
+  outline-offset:1px;
+}
+
+.q,.reply,.person {
+  background:var(--item);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+  margin:9px 0;
+}
+
+.q {
+  transition:border-color .2s;
+}
+
+.q-title {
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.person {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:700;
+  font-size:13px;
+  transition:background .2s,border-color .2s;
+}
+
+.person:hover {
+  border-color:rgba(52,211,153,.4);
+  background:#1b2939;
+}
+
+.person-name {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+
+.person-name span:last-child {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.person-letter {
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:rgba(16,185,129,.15);
+  color:var(--brand2);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  font-weight:900;
+}
+
+.pill {
+  font-size:11px;
+  padding:4px 9px;
+  border-radius:999px;
+  background:rgba(16,185,129,.13);
+  color:var(--brand2);
+  white-space:nowrap;
+}
+
+.avatar {
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:rgba(16,185,129,.15);
+  border:1px solid rgba(16,185,129,.3);
+  color:var(--brand2);
+  font-size:28px;
+  font-weight:900;
+  display:grid;
+  place-items:center;
+  margin:0 auto 12px;
+}
+
+.how-box {
+  display:none;
+  margin-top:8px;
+}
+
+.how-box.show {
+  display:block;
+  animation:appear .18s ease;
+}
+
+.who {
+  font-weight:800;
+  color:var(--brand2);
+  font-size:14px;
+}
+
+.meta {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:3px;
+}
+
+.msg {
+  font-size:13px;
+  margin-top:7px;
+  padding-top:7px;
+  border-top:1px dashed var(--line);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:20px 12px;
+  border:1px dashed var(--line);
+  border-radius:13px;
+  font-size:13px;
+}
+
+.back {
+  display:inline-block;
+  margin-top:17px;
+  color:var(--brand2);
+  text-decoration:none;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.toast {
+  position:fixed;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  background:#020617;
+  color:white;
+  border:1px solid var(--brand);
+  padding:10px 18px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  display:none;
+  z-index:90;
+  max-width:90%;
+  text-align:center;
+}
+
+.toast.show {
+  display:block;
+  animation:appear .2s ease;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.78);
+  display:none;
+  place-items:center;
+  padding:16px;
+  z-index:100;
+  backdrop-filter:blur(5px);
+}
+
+.modal.show {
+  display:grid;
+}
+
+.modal-box {
+  background:var(--card);
+  border:1px solid rgba(16,185,129,.35);
+  border-radius:21px;
+  padding:25px;
+  text-align:center;
+  max-width:360px;
+  width:100%;
+  animation:appear .2s ease;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:12px 0 25px;
+}
+
+.loading {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  padding:40px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.spinner {
+  width:25px;
+  height:25px;
+  border:2px solid rgba(16,185,129,.15);
+  border-top-color:var(--brand);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg)}
+}
+
+.count-label {
+  color:var(--brand2);
+  font-weight:900;
+}
+
+@media(max-width:380px) {
+  .card {padding:15px}
+  .q button {font-size:11px;padding:8px 9px}
+  h2 {font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Cairo", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-    line-height: 1.6;
-  }
-  header { text-align: center; padding: 22px 14px 8px; }
-  .logo {
-    display: inline-block;
-    color: var(--brand-2);
-    font-weight: 900;
-    font-size: 20px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, .12);
-    border: 1px solid rgba(16, 185, 129, .28);
-  }
-  .tag { display: block; color: var(--muted); font-size: 12.5px; margin-top: 6px; }
-  main { max-width: 580px; margin: 0 auto; padding: 10px 12px 32px; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 20px;
-  }
-  h2 { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
-  h3 { font-size: 14px; color: var(--muted); margin: 18px 0 10px; }
-  p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
-  input, textarea {
-    width: 100%;
-    padding: 11px 13px;
-    margin: 6px 0;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--item);
-    color: var(--ink);
-    font: inherit;
-    font-size: 14px;
-  }
-  input:focus, textarea:focus { outline: 1px solid var(--brand); }
-  textarea { min-height: 70px; resize: vertical; }
-  .hint { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
-  button {
-    font: inherit;
-    border: 0;
-    cursor: pointer;
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    margin: 3px 2px;
-  }
-  button:disabled { opacity: .55; cursor: not-allowed; }
-  .main { width: 100%; border-radius: 14px; padding: 13px; font-size: 15px; background: var(--brand); color: #052e16; }
-  .ghost { width: 100%; border-radius: 14px; padding: 11px; background: var(--item); color: var(--ink); border: 1px solid var(--line); margin-top: 6px; }
-  .yes { background: rgba(16, 185, 129, .16); color: #6ee7b7; }
-  .no { background: rgba(248, 113, 113, .16); color: #fca5a5; }
-  .how { background: rgba(251, 191, 36, .16); color: #fde68a; }
-  .selected { outline: 2px solid var(--brand-2); }
-  .q, .reply, .person {
-    background: var(--item);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin: 8px 0;
-  }
-  .person {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 700;
-  }
-  .pill {
-    font-size: 12px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, .15);
-    color: var(--brand-2);
-  }
-  .avatar {
-    width: 72px; height: 72px; border-radius: 50%;
-    background: var(--brand); color: #052e16;
-    font-size: 30px; font-weight: 900;
-    display: grid; place-items: center; margin: 0 auto 10px;
-  }
-  .how-box { display: none; margin-top: 8px; }
-  .how-box.show { display: block; }
-  .who { font-weight: 800; color: var(--brand-2); font-size: 14px; }
-  .meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-  .msg { font-size: 13.5px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
-  .empty { text-align: center; color: var(--muted); padding: 18px; border: 1px dashed var(--line); border-radius: 12px; font-size: 13.5px; }
-  .back { display: inline-block; margin-top: 14px; color: var(--brand-2); text-decoration: none; font-weight: 700; font-size: 14px; }
-  .toast {
-    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-    background: #020617; color: #fff; border: 1px solid var(--brand);
-    padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    display: none; z-index: 90;
-  }
-  .toast.show { display: block; }
-  .modal {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, .75);
-    display: none; place-items: center; padding: 16px; z-index: 100;
-  }
-  .modal.show { display: grid; }
-  .modal-box {
-    background: var(--card); border: 1px solid rgba(16, 185, 129, .4);
-    border-radius: 20px; padding: 24px; text-align: center; max-width: 360px; width: 100%;
-  }
-  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 12px 0 24px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">Positive Energy</div>
-  <span class="tag">سامحني • نسخة خفيفة</span>
+  <span class="tag">سامحني • نسخة محسّنة</span>
 </header>
 
 <main>
-  <div class="card" id="app">جارٍ التحميل...</div>
+  <div class="card" id="app">
+    <div class="loading">
+      <div class="spinner"></div>
+      جاري التحميل...
+    </div>
+  </div>
 </main>
 
 <footer>Positive Energy</footer>
+
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="salatModal">
   <div class="modal-box">
-    <div style="font-size:40px">🕌</div>
-    <div style="font-size:20px;font-weight:900;color:var(--brand-2);margin:8px 0">صلي على سيدنا محمد ﷺ</div>
-    <div style="font-size:15px">اللهم صلِّ وسلِّم على سيدنا محمد<br>وعلى آله وصحبه أجمعين</div>
-    <button class="ghost" style="margin-top:14px" id="closeModalBtn">إغلاق</button>
+    <div style="font-size:38px">🕌</div>
+    <div style="font-size:19px;font-weight:900;color:var(--brand2);margin:8px 0">
+      صلي على سيدنا محمد ﷺ
+    </div>
+    <div style="font-size:14px">
+      اللهم صلِّ وسلِّم على سيدنا محمد
+      <br>
+      وعلى آله وصحبه أجمعين
+    </div>
+    <button class="ghost" style="margin-top:14px" id="closeModalBtn">
+      إغلاق
+    </button>
   </div>
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxEZESDmyPY7xixQEWZTU8PAa9sfpPS8-2JAFR1CqV1Uqy3_Nrr7mcKvpJd32kNpL0rrQ/exec";
+"use strict";
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxEZESDmyPY7xixQEWZTU8PAa9sfpPS8-2JAFR1CqV1Uqy3_Nrr7mcKvpJd32kNpL0rrQ/exec";
+
 const API_KEY = "PE_2025_Samahni_7xK9mQ2vLp4nR8wT";
-const CACHE_KEY = "pe_samahni_lite_v1";
+
+const CACHE_KEY = "pe_samahni_lite_v2";
+const CACHE_DURATION = 30000;
+const PAGE_SIZE = 25;
+
 const SINS = [
-  "لو اغتبتك", "لو زعلتك بكلمة", "لو قصرت معاك",
-  "لو وعدتك وماعملتش", "لو أخدت حاجة ونسيت أرجعها", "لو ظلمتك"
+  "لو اغتبتك",
+  "لو زعلتك بكلمة",
+  "لو قصرت معاك",
+  "لو وعدتك وماعملتش",
+  "لو أخدت حاجة ونسيت أرجعها",
+  "لو ظلمتك"
 ];
 
-let state = { people: [], replies: [] };
-let answers = {};
-let showAllPeople = false;
-let showAllReplies = false;
-const me = new URLSearchParams(location.search).get("name");
 const app = document.getElementById("app");
 const modal = document.getElementById("salatModal");
 
-const esc = s => String(s ?? "").replace(/[&<>"']/g, m => (
-  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]
-));
-const first = n => [...String(n || "?")][0] || "?";
+let state = {
+  people: [],
+  replyCounts: {}
+};
 
-function toast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toast._id);
-  toast._id = setTimeout(() => t.classList.remove("show"), 2000);
+let currentPerson = null;
+let currentReplies = [];
+let totalReplies = 0;
+let hasMoreReplies = false;
+let replyOffset = 0;
+
+let answers = {};
+let showAllPeople = false;
+let loadingMore = false;
+
+let personRequestId = 0;
+
+const esc = value =>
+  String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+
+const first = value => [...String(value || "?")][0] || "?";
+
+function toast(message) {
+  const element = document.getElementById("toast");
+  element.textContent = message;
+  element.classList.add("show");
+
+  clearTimeout(toast.timer);
+
+  toast.timer = setTimeout(() => {
+    element.classList.remove("show");
+  }, 2300);
 }
 
 function openSalat() {
   modal.classList.add("show");
-  clearTimeout(openSalat._id);
-  openSalat._id = setTimeout(() => modal.classList.remove("show"), 3500);
-}
-document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("show");
-modal.onclick = e => { if (e.target === modal) modal.classList.remove("show"); };
 
-function render() {
-  if (me && state.people.some(p => p.name === me)) renderPerson();
-  else renderHome();
+  clearTimeout(openSalat.timer);
+
+  openSalat.timer = setTimeout(() => {
+    modal.classList.remove("show");
+  }, 3500);
 }
+
+document.getElementById("closeModalBtn").onclick = () => {
+  modal.classList.remove("show");
+};
+
+modal.onclick = event => {
+  if (event.target === modal) {
+    modal.classList.remove("show");
+  }
+};
+
+/* =========================================================
+   CACHE
+========================================================= */
+
+function saveHomeCache() {
+  try {
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+      time:Date.now(),
+      state
+    }));
+  } catch(e) {}
+}
+
+function readHomeCache() {
+  try {
+    const cached = JSON.parse(
+      sessionStorage.getItem(CACHE_KEY) || "null"
+    );
+
+    if (!cached || !cached.state || !cached.time) return false;
+
+    if (Date.now() - cached.time > CACHE_DURATION) return false;
+
+    state = cached.state;
+
+    return true;
+
+  } catch(e) {
+    return false;
+  }
+}
+
+/* =========================================================
+   NETWORK
+========================================================= */
+
+function fetchWithTimeout(url, options = {}, ms = 12000) {
+  const controller = new AbortController();
+
+  const timer = setTimeout(() => {
+    controller.abort();
+  }, ms);
+
+  return fetch(url, {
+    ...options,
+    signal:controller.signal
+  }).finally(() => clearTimeout(timer));
+}
+
+async function apiGet(params) {
+  const query = new URLSearchParams({
+    key:API_KEY,
+    ...params
+  });
+
+  const response = await fetchWithTimeout(
+    API_URL + "?" + query.toString()
+  );
+
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+
+  const data = await response.json();
+
+  if (data.ok === false || data.error) {
+    throw new Error(data.error || "حدث خطأ");
+  }
+
+  return data;
+}
+
+async function apiPost(data) {
+  const response = await fetchWithTimeout(API_URL, {
+    method:"POST",
+    body:JSON.stringify({
+      key:API_KEY,
+      ...data
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+
+  const result = await response.json();
+
+  if (!result.ok) {
+    throw new Error(result.error || "فشل الطلب");
+  }
+
+  return result;
+}
+
+/* =========================================================
+   ROUTING
+========================================================= */
+
+function getCurrentName() {
+  return new URLSearchParams(location.search).get("name");
+}
+
+function navigateHome() {
+  history.pushState({}, "", location.pathname);
+  currentPerson = null;
+  answers = {};
+  showAllPeople = false;
+  loadHome();
+}
+
+function navigatePerson(name) {
+  history.pushState(
+    {},
+    "",
+    location.pathname + "?name=" + encodeURIComponent(name)
+  );
+
+  answers = {};
+  loadPerson(name);
+}
+
+window.addEventListener("popstate", () => {
+  const name = getCurrentName();
+
+  if (name) {
+    answers = {};
+    loadPerson(name);
+  } else {
+    currentPerson = null;
+    loadHome();
+  }
+});
+
+/* =========================================================
+   HOME
+========================================================= */
 
 function renderHome() {
-  const list = showAllPeople ? state.people : state.people.slice(0, 30);
-  const replyCount = new Map();
-  for (const r of state.replies) replyCount.set(r.to, (replyCount.get(r.to) || 0) + 1);
+  const query = document.getElementById("searchPeople")?.value || "";
 
-  const items = list.length
-    ? list.map(p => `
-        <a class="person" href="?name=${encodeURIComponent(p.name)}">
-          <span>${esc(first(p.name))} • ${esc(p.name)}</span>
-          <span class="pill">${replyCount.get(p.name) || 0} رد</span>
-        </a>`).join("")
-    : `<div class="empty">لسه مفيش حد عمل صفحة.</div>`;
+  const people = state.people.filter(person =>
+    person.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
 
-  const moreBtn = !showAllPeople && state.people.length > 30
-    ? `<button class="ghost" data-act="more-people">عرض الكل (${state.people.length})</button>`
+  const visible = showAllPeople
+    ? people
+    : people.slice(0, 30);
+
+  const items = visible.length
+    ? visible.map(person => `
+      <a class="person" href="?name=${encodeURIComponent(person.name)}"
+         data-person="${esc(person.name)}">
+
+        <span class="person-name">
+          <span class="person-letter">${esc(first(person.name))}</span>
+          <span>${esc(person.name)}</span>
+        </span>
+
+        <span class="pill">
+          ${state.replyCounts[person.name] || 0} رد
+        </span>
+      </a>
+    `).join("")
+    : `<div class="empty">ملقيناش الاسم ده.</div>`;
+
+  const more = !showAllPeople && people.length > 30
+    ? `<button class="ghost" data-act="more-people">
+         عرض الكل (${people.length})
+       </button>`
     : "";
 
   app.innerHTML = `
     <h2>سامحني 🙏</h2>
     <p>اعمل صفحتك أو ادخل صفحة حد تعرفه.</p>
-    <input id="newName" placeholder="اسمك بالكامل" maxlength="60">
+
+    <input id="newName"
+      placeholder="اسمك بالكامل"
+      maxlength="60"
+      autocomplete="name">
+
     <span class="hint">* الاسم مطلوب</span>
-    <button class="main" data-act="create">اعمل صفحتي</button>
-    <h3>الناس (${state.people.length})</h3>
-    ${items}
-    ${moreBtn}
+
+    <button class="main" data-act="create">
+      اعمل صفحتي
+    </button>
+
+    <h3>
+      الناس
+      <span class="count-label">(${state.people.length})</span>
+    </h3>
+
+    <input id="searchPeople"
+      placeholder="ابحث عن اسم..."
+      autocomplete="off">
+
+    <div id="peopleList">${items}</div>
+
+    ${more}
   `;
 }
+
+app.addEventListener("input", event => {
+  if (event.target.id === "searchPeople") {
+    const query = event.target.value.trim().toLowerCase();
+
+    const list = document.getElementById("peopleList");
+    if (!list) return;
+
+    const filtered = state.people.filter(person =>
+      person.name.toLowerCase().includes(query)
+    );
+
+    list.innerHTML = filtered.length
+      ? filtered.map(person => `
+        <a class="person"
+           href="?name=${encodeURIComponent(person.name)}"
+           data-person="${esc(person.name)}">
+          <span class="person-name">
+            <span class="person-letter">${esc(first(person.name))}</span>
+            <span>${esc(person.name)}</span>
+          </span>
+          <span class="pill">
+            ${state.replyCounts[person.name] || 0} رد
+          </span>
+        </a>
+      `).join("")
+      : `<div class="empty">ملقيناش الاسم ده.</div>`;
+  }
+});
+
+/* =========================================================
+   PERSON
+========================================================= */
 
 function renderPerson() {
-  const replies = state.replies.filter(r => r.to === me);
-  const visible = showAllReplies ? replies.slice().reverse() : replies.slice(-25).reverse();
+  if (!currentPerson) return;
 
-  const qs = SINS.map((s, i) => {
-    const cur = answers[s];
-    const isHow = cur?.value === "هقولك ازاي";
-    return `
-      <div class="q" data-idx="${i}">
-        <div style="font-weight:800;margin-bottom:6px">${esc(s)}</div>
-        <button class="yes ${cur?.value === "مسامحك" ? "selected" : ""}" data-val="مسامحك">✅ مسامحك</button>
-        <button class="no ${cur?.value === "مش مسامحك" ? "selected" : ""}" data-val="مش مسامحك">❌ مش مسامحك</button>
-        <button class="how ${isHow ? "selected" : ""}" data-val="هقولك ازاي">💬 أقولك ازاي</button>
-        <div class="how-box ${isHow ? "show" : ""}" id="how-${i}">
-          <textarea id="how-text-${i}" placeholder="اكتب إزاي أعتذرلك..." maxlength="200">${esc(cur?.how || "")}</textarea>
-        </div>
-      </div>`;
-  }).join("");
+  const repliesHtml = currentReplies.length
+    ? currentReplies.map(reply => `
+      <div class="reply">
+        <div class="who">${esc(reply.from)}</div>
+        <div class="meta">${esc(reply.answer)}</div>
 
-  const replyHtml = visible.length
-    ? visible.map(r => `
-        <div class="reply">
-          <div class="who">${esc(r.from)}</div>
-          <div class="meta">${esc(r.answer)}</div>
-          ${r.message ? `<div class="msg">${esc(r.message)}</div>` : ""}
-        </div>`).join("")
+        ${reply.message ? `
+          <div class="msg">${esc(reply.message)}</div>
+        ` : ""}
+      </div>
+    `).join("")
     : `<div class="empty">لسه مفيش ردود.</div>`;
 
-  const moreReplies = !showAllReplies && replies.length > 25
-    ? `<button class="ghost" data-act="more-replies">عرض كل الردود (${replies.length})</button>`
-    : "";
+  const questions = SINS.map((question, index) => {
+    const current = answers[question];
+    const isHow = current?.value === "هقولك ازاي";
+
+    return `
+      <div class="q" data-idx="${index}">
+
+        <div class="q-title">${esc(question)}</div>
+
+        <button class="yes ${
+          current?.value === "مسامحك" ? "selected" : ""
+        }" data-val="مسامحك">
+          مسامحك
+        </button>
+
+        <button class="no ${
+          current?.value === "مش مسامحك" ? "selected" : ""
+        }" data-val="مش مسامحك">
+          مش مسامحك
+        </button>
+
+        <button class="how ${
+          isHow ? "selected" : ""
+        }" data-val="هقولك ازاي">
+          أقولك ازاي
+        </button>
+
+        <div class="how-box ${isHow ? "show" : ""}"
+             id="how-${index}">
+
+          <textarea
+            id="how-text-${index}"
+            placeholder="اكتب إزاي أعتذرلك..."
+            maxlength="200">${esc(current?.how || "")}</textarea>
+
+        </div>
+      </div>
+    `;
+  }).join("");
 
   app.innerHTML = `
-    <div class="avatar">${esc(first(me))}</div>
-    <h2 style="text-align:center">أنا ${esc(me)}</h2>
-    <p style="text-align:center">اختار اللي يريحك:</p>
-    ${qs}
-    <input id="from" placeholder="اسمك بالكامل" maxlength="60">
+    <div class="avatar">${esc(first(currentPerson.name))}</div>
+
+    <h2 style="text-align:center">
+      أنا ${esc(currentPerson.name)}
+    </h2>
+
+    <p style="text-align:center">
+      اختار اللي يريحك:
+    </p>
+
+    <div id="questions">${questions}</div>
+
+    <input id="from"
+      placeholder="اسمك بالكامل"
+      maxlength="60"
+      autocomplete="name">
+
     <span class="hint">* مفيش رد مجهول</span>
-    <textarea id="msg" placeholder="رسالة إضافية (اختياري)" maxlength="300"></textarea>
-    <button class="main" data-act="send">ابعت</button>
-    <button class="ghost" data-act="copy">انسخ اللينك</button>
-    <h3>الردود (${replies.length})</h3>
-    ${replyHtml}
-    ${moreReplies}
-    <a class="back" href="${esc(location.pathname)}">← كل الناس</a>
+
+    <textarea id="msg"
+      placeholder="رسالة إضافية (اختياري)"
+      maxlength="300"></textarea>
+
+    <button class="main" data-act="send">
+      ابعت
+    </button>
+
+    <button class="ghost" data-act="copy">
+      انسخ اللينك
+    </button>
+
+    <h3>
+      الردود
+      <span class="count-label">(${totalReplies})</span>
+    </h3>
+
+    <div id="repliesList">${repliesHtml}</div>
+
+    ${hasMoreReplies ? `
+      <button class="ghost" data-act="more-replies">
+        تحميل المزيد من الردود
+      </button>
+    ` : ""}
+
+    <a class="back" data-act="home">
+      ← كل الناس
+    </a>
   `;
 }
 
-app.addEventListener("click", async e => {
-  const q = e.target.closest(".q");
-  if (q) {
-    const btn = e.target.closest("button[data-val]");
-    if (!btn) return;
-    const idx = Number(q.dataset.idx);
-    const val = btn.dataset.val;
-    const prevHow = answers[SINS[idx]]?.how || "";
-    answers[SINS[idx]] = { value: val, how: val === "هقولك ازاي" ? prevHow : "" };
-    q.querySelectorAll("button[data-val]").forEach(b => b.classList.remove("selected"));
-    btn.classList.add("selected");
-    const box = document.getElementById("how-" + idx);
-    box.classList.toggle("show", val === "هقولك ازاي");
-    if (val === "هقولك ازاي") document.getElementById("how-text-" + idx)?.focus();
-    return;
+/* =========================================================
+   LOAD HOME
+========================================================= */
+
+async function loadHome(force = false) {
+  currentPerson = null;
+
+  if (!force && readHomeCache()) {
+    renderHome();
+  } else {
+    app.innerHTML = `
+      <div class="loading">
+        <div class="spinner"></div>
+        جاري تحميل الأشخاص...
+      </div>
+    `;
   }
 
-  const actBtn = e.target.closest("button[data-act]");
-  if (!actBtn) return;
-  const act = actBtn.dataset.act;
+  try {
+    const data = await apiGet({
+      mode:"home"
+    });
 
-  if (act === "more-people") { showAllPeople = true; renderHome(); return; }
-  if (act === "more-replies") { showAllReplies = true; renderPerson(); return; }
+    state = {
+      people:data.people || [],
+      replyCounts:data.replyCounts || {}
+    };
 
-  if (act === "copy") {
-    try { await navigator.clipboard.writeText(location.href); toast("اتنسخ 🔗"); }
-    catch { prompt("انسخ اللينك:", location.href); }
-    return;
-  }
+    saveHomeCache();
 
-  if (act === "create") {
-    const name = document.getElementById("newName")?.value.trim() || "";
-    if (name.length < 2) return toast("اكتب اسمك");
-    if (state.people.some(p => p.name === name)) return (location.search = "?name=" + encodeURIComponent(name));
-    actBtn.disabled = true;
-    try {
-      const res = await fetchWithTimeout(API_URL, {
-        method: "POST",
-        body: JSON.stringify({ key: API_KEY, type: "person", name, photo: "" })
-      });
-      const j = await res.json();
-      if (!j.ok) throw new Error(j.error || "فشل");
-      sessionStorage.removeItem(CACHE_KEY);
-      location.search = "?name=" + encodeURIComponent(name);
-    } catch (err) {
-      toast("خطأ: " + err.message);
-      actBtn.disabled = false;
+    if (!getCurrentName()) {
+      renderHome();
     }
+
+  } catch(error) {
+    if (!state.people.length) {
+      app.innerHTML = `
+        <h2>تعذر التحميل</h2>
+        <p>${esc(error.message)}</p>
+        <button class="main" data-act="retry-home">
+          إعادة المحاولة
+        </button>
+      `;
+    } else {
+      toast("تعذر تحديث البيانات");
+    }
+  }
+}
+
+/* =========================================================
+   LOAD PERSON
+========================================================= */
+
+async function loadPerson(name, offset = 0, append = false) {
+  const requestId = ++personRequestId;
+
+  if (!append) {
+    currentPerson = null;
+    currentReplies = [];
+    totalReplies = 0;
+    replyOffset = 0;
+    hasMoreReplies = false;
+
+    app.innerHTML = `
+      <div class="loading">
+        <div class="spinner"></div>
+        جاري تحميل الصفحة...
+      </div>
+    `;
+  }
+
+  if (append) loadingMore = true;
+
+  try {
+    const data = await apiGet({
+      mode:"person",
+      name,
+      offset:String(offset),
+      limit:String(PAGE_SIZE)
+    });
+
+    if (requestId !== personRequestId) return;
+
+    currentPerson = data.person;
+    totalReplies = data.total || 0;
+    hasMoreReplies = !!data.hasMore;
+
+    if (append) {
+      currentReplies = currentReplies.concat(data.replies || []);
+    } else {
+      currentReplies = data.replies || [];
+    }
+
+    replyOffset = currentReplies.length;
+
+    renderPerson();
+
+  } catch(error) {
+    if (requestId !== personRequestId) return;
+
+    app.innerHTML = `
+      <h2>تعذر تحميل الصفحة</h2>
+      <p>${esc(error.message)}</p>
+      <button class="main" data-act="retry-person">
+        إعادة المحاولة
+      </button>
+      <a class="back" data-act="home">← كل الناس</a>
+    `;
+  } finally {
+    loadingMore = false;
+  }
+}
+
+/* =========================================================
+   CLICK EVENTS
+========================================================= */
+
+app.addEventListener("click", async event => {
+
+  /* Open person */
+  const personLink = event.target.closest("a[data-person]");
+
+  if (personLink) {
+    event.preventDefault();
+    navigatePerson(personLink.dataset.person);
     return;
   }
 
-  if (act === "send") {
-    const from = document.getElementById("from")?.value.trim() || "";
-    if (from.length < 2) return toast("اكتب اسمك");
-    if (!Object.keys(answers).length) return toast("اختار حاجة الأول");
+  /* Select answer */
+  const question = event.target.closest(".q");
 
-    for (const [k, v] of Object.entries(answers)) {
-      if (v.value === "هقولك ازاي") {
-        const idx = SINS.indexOf(k);
-        const txt = (document.getElementById("how-text-" + idx)?.value || "").trim();
-        if (!txt) return toast("اكتب طريقة الاعتذار في: " + k);
-        v.how = txt;
+  if (question) {
+    const button = event.target.closest("button[data-val]");
+    if (!button) return;
+
+    const index = Number(question.dataset.idx);
+    const value = button.dataset.val;
+    const key = SINS[index];
+
+    const previousHow = answers[key]?.how || "";
+
+    answers[key] = {
+      value,
+      how:value === "هقولك ازاي" ? previousHow : ""
+    };
+
+    question.querySelectorAll("button[data-val]")
+      .forEach(item => item.classList.remove("selected"));
+
+    button.classList.add("selected");
+
+    const box = document.getElementById("how-" + index);
+
+    box.classList.toggle("show", value === "هقولك ازاي");
+
+    if (value === "هقولك ازاي") {
+      document.getElementById("how-text-" + index)?.focus();
+    }
+
+    return;
+  }
+
+  const button = event.target.closest("button[data-act]");
+  if (!button) return;
+
+  const action = button.dataset.act;
+
+  /* Navigation */
+  if (action === "home") {
+    navigateHome();
+    return;
+  }
+
+  if (action === "more-people") {
+    showAllPeople = true;
+    renderHome();
+    return;
+  }
+
+  if (action === "more-replies") {
+    if (loadingMore || !currentPerson) return;
+
+    const nextOffset = replyOffset;
+
+    await loadPerson(currentPerson.name, nextOffset, true);
+    return;
+  }
+
+  if (action === "retry-home") {
+    loadHome(true);
+    return;
+  }
+
+  if (action === "retry-person") {
+    const name = getCurrentName();
+    if (name) loadPerson(name);
+    return;
+  }
+
+  /* Copy link */
+  if (action === "copy") {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast("اتنسخ اللينك");
+    } catch(error) {
+      prompt("انسخ اللينك:", location.href);
+    }
+
+    return;
+  }
+
+  /* Create person */
+  if (action === "create") {
+    const name = document.getElementById("newName")
+      ?.value.trim() || "";
+
+    if (name.length < 2) {
+      toast("اكتب اسمك بشكل صحيح");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "جاري إنشاء الصفحة...";
+
+    try {
+      await apiPost({
+        type:"person",
+        name,
+        photo:""
+      });
+
+      sessionStorage.removeItem(CACHE_KEY);
+
+      navigatePerson(name);
+
+    } catch(error) {
+      toast("خطأ: " + error.message);
+      button.disabled = false;
+      button.textContent = "اعمل صفحتي";
+    }
+
+    return;
+  }
+
+  /* Send reply */
+  if (action === "send") {
+    const from = document.getElementById("from")
+      ?.value.trim() || "";
+
+    if (from.length < 2) {
+      toast("اكتب اسمك");
+      return;
+    }
+
+    if (!Object.keys(answers).length) {
+      toast("اختار حاجة الأول");
+      return;
+    }
+
+    const preparedAnswers = [];
+
+    for (const [key, value] of Object.entries(answers)) {
+      if (value.value === "هقولك ازاي") {
+        const index = SINS.indexOf(key);
+
+        const text = (
+          document.getElementById("how-text-" + index)?.value || ""
+        ).trim();
+
+        if (!text) {
+          toast("اكتب طريقة الاعتذار في: " + key);
+          return;
+        }
+
+        preparedAnswers.push(
+          `${key}: ${value.value} (${text})`
+        );
+
+      } else {
+        preparedAnswers.push(
+          `${key}: ${value.value}`
+        );
       }
     }
 
-    const answer = Object.entries(answers).map(([k, v]) =>
-      v.value === "هقولك ازاي" ? `${k}: ${v.value} (${v.how})` : `${k}: ${v.value}`
-    ).join(" | ");
-    const message = document.getElementById("msg")?.value.trim() || "";
+    const answer = preparedAnswers.join(" | ");
 
-    actBtn.disabled = true;
+    const message = document.getElementById("msg")
+      ?.value.trim() || "";
+
+    button.disabled = true;
+    button.textContent = "جاري الإرسال...";
+
     try {
-      const res = await fetchWithTimeout(API_URL, {
-        method: "POST",
-        body: JSON.stringify({ key: API_KEY, type: "reply", to: me, from, answer, message })
+      await apiPost({
+        type:"reply",
+        to:currentPerson.name,
+        from,
+        answer,
+        message
       });
-      const j = await res.json();
-      if (!j.ok) throw new Error(j.error || "فشل");
-      state.replies.push({ to: me, from, answer, message });
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify(state));
+
       answers = {};
+
       toast("وصل 💚");
-      renderPerson();
+
       openSalat();
-    } catch (err) {
-      toast("خطأ: " + err.message);
-    } finally {
-      actBtn.disabled = false;
+
+      // Reload only the current person's data.
+      await loadPerson(currentPerson.name);
+
+    } catch(error) {
+      toast("خطأ: " + error.message);
+
+      button.disabled = false;
+      button.textContent = "ابعت";
     }
   }
 });
 
-function fetchWithTimeout(url, opts = {}, ms = 8000) {
-  const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(), ms);
-  return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(id));
-}
+/* =========================================================
+   INITIALIZATION
+========================================================= */
 
-async function load(force = false) {
-  if (!force) {
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-      if (cached?.people) { state = cached; render(); }
-    } catch {}
-  }
-  try {
-    const res = await fetchWithTimeout(`${API_URL}?key=${encodeURIComponent(API_KEY)}`);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const fresh = await res.json();
-    if (fresh.error) throw new Error(fresh.error);
-    state = { people: fresh.people || [], replies: fresh.replies || [] };
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(state));
-    render();
-  } catch (err) {
-    if (!state.people.length) {
-      app.innerHTML = `<h2>تعذر التحميل</h2><p>${esc(err.message)}</p><button class="main" onclick="load(true)">إعادة المحاولة</button>`;
-    }
+async function init() {
+  const name = getCurrentName();
+
+  if (name) {
+    await loadPerson(name);
+  } else {
+    await loadHome();
   }
 }
 
-load();
+init();
+
 </script>
 </body>
 </html>

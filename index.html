@@ -187,7 +187,6 @@ footer { text-align:center; color:var(--muted); font-size:11px; padding:12px 0 2
   }
 }
 
-/* Light Theme Overrides */
 header { padding: 27px 14px 15px; }
 .logo {
   color: var(--brand2); background: transparent; border: 0;
@@ -585,7 +584,10 @@ function renderHome() {
   const query = document.getElementById("searchPeople")?.value || "";
   const myName = getMyName();
 
-  const myPageBtn = myName
+  // ✅ التحقق من الشيت مش من localStorage بس
+  const myPageExists = myName && state.people.some(p => p.name === myName);
+
+  const myPageBtn = myPageExists
     ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
          <span class="person-name">
            <span class="person-letter">${esc(first(myName))}</span>
@@ -594,10 +596,9 @@ function renderHome() {
          <span class="arrow">←</span>
        </a>` : "";
 
-  // ✅ لو المستخدم عنده صفحة — نخفي خانة "اعمل صفحتي"
-  const createSection = myName
+  const createSection = myPageExists
     ? `<p style="color:var(--brand2);font-weight:800;margin-top:10px">
-         ✓ إنت عندك صفحة بالفعل — ادخل صفحتك من الزر فوق
+         ✓ إنت عندك صفحة بالفعل: ${esc(myName)} — ادخل صفحتك من الزر فوق
        </p>`
     : `<input id="newName" placeholder="اسمك بالكامل" maxlength="60" autocomplete="name">
        <span class="hint">* الاسم مطلوب</span>
@@ -685,8 +686,10 @@ function renderPerson() {
       </div>`;
   }).join("");
 
-  // زر "صفحتي" — لو المستخدم عنده صفحة ومش في صفحته
-  const myPageBtn = (!isMyPage && myName)
+  // ✅ التحقق من الشيت
+  const myPageExists = myName && state.people.some(p => p.name === myName);
+
+  const myPageBtn = (!isMyPage && myPageExists)
     ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
          <span class="person-name">
            <span class="person-letter">${esc(first(myName))}</span>
@@ -695,13 +698,11 @@ function renderPerson() {
          <span class="arrow">←</span>
        </a>` : "";
 
-  // زر "اعمل صفحتي" — يظهر بس لو المستخدم لسه معملش صفحة
-  const createPageBtn = (!isMyPage && !myName)
+  const createPageBtn = (!isMyPage && !myPageExists)
     ? `<button class="main" data-act="create-from-person" style="margin-top:10px">
          🙏 اعمل صفحتي إنت كمان
        </button>` : "";
 
-  // زر "احذف" — يظهر بس في صفحته هو
   const deleteBtn = isMyPage
     ? `<button class="delete-btn" data-act="delete">🗑 احذف صفحتي</button>` : "";
 
@@ -757,6 +758,13 @@ async function loadHome(force = false) {
   try {
     const data = await apiGet({ mode:"home" });
     state = { people:data.people || [], replyCounts:data.replyCounts || {} };
+
+    // ✅ لو الاسم في localStorage لكن مش في الشيت → نمسحه
+    const myName = getMyName();
+    if (myName && !state.people.some(p => p.name === myName)) {
+      clearMyName();
+    }
+
     saveHomeCache();
     if (!getCurrentName()) renderHome();
   } catch(error) {
@@ -916,9 +924,16 @@ app.addEventListener("click", async event => {
   }
 
   if (action === "create") {
-    // ✅ منع المستخدم من عمل أكتر من صفحة
     const myName = getMyName();
-    if (myName) {
+    const myPageExists = myName && state.people.some(p => p.name === myName);
+
+    // ✅ لو الاسم في localStorage لكن مش في الشيت → نمسحه
+    if (myName && !myPageExists) {
+      clearMyName();
+    }
+
+    // ✅ لو الاسم في localStorage وفي الشيت → نمنعه
+    if (myPageExists) {
       toast("إنت عندك صفحة بالفعل: " + myName);
       setTimeout(() => navigatePerson(myName), 1500);
       return;

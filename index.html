@@ -594,6 +594,15 @@ function renderHome() {
          <span class="arrow">←</span>
        </a>` : "";
 
+  // ✅ لو المستخدم عنده صفحة — نخفي خانة "اعمل صفحتي"
+  const createSection = myName
+    ? `<p style="color:var(--brand2);font-weight:800;margin-top:10px">
+         ✓ إنت عندك صفحة بالفعل — ادخل صفحتك من الزر فوق
+       </p>`
+    : `<input id="newName" placeholder="اسمك بالكامل" maxlength="60" autocomplete="name">
+       <span class="hint">* الاسم مطلوب</span>
+       <button class="main" data-act="create">اعمل صفحتي</button>`;
+
   const people = state.people.filter(person =>
     person.name.toLowerCase().includes(query.trim().toLowerCase())
   );
@@ -617,9 +626,7 @@ function renderHome() {
     <h2>سامحني 🙏</h2>
     <p>اعمل صفحتك أو ادخل صفحة حد تعرفه.</p>
     ${myPageBtn}
-    <input id="newName" placeholder="اسمك بالكامل" maxlength="60" autocomplete="name">
-    <span class="hint">* الاسم مطلوب</span>
-    <button class="main" data-act="create">اعمل صفحتي</button>
+    ${createSection}
     <h3>الناس <span class="count-label">(${state.people.length})</span></h3>
     <input id="searchPeople" placeholder="ابحث عن اسم..." autocomplete="off">
     <div id="peopleList">${items}</div>
@@ -678,6 +685,7 @@ function renderPerson() {
       </div>`;
   }).join("");
 
+  // زر "صفحتي" — لو المستخدم عنده صفحة ومش في صفحته
   const myPageBtn = (!isMyPage && myName)
     ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
          <span class="person-name">
@@ -687,7 +695,7 @@ function renderPerson() {
          <span class="arrow">←</span>
        </a>` : "";
 
-  // زر "اعمل صفحتي" — يظهر لو المستخدم لسه معملش صفحة
+  // زر "اعمل صفحتي" — يظهر بس لو المستخدم لسه معملش صفحة
   const createPageBtn = (!isMyPage && !myName)
     ? `<button class="main" data-act="create-from-person" style="margin-top:10px">
          🙏 اعمل صفحتي إنت كمان
@@ -908,6 +916,14 @@ app.addEventListener("click", async event => {
   }
 
   if (action === "create") {
+    // ✅ منع المستخدم من عمل أكتر من صفحة
+    const myName = getMyName();
+    if (myName) {
+      toast("إنت عندك صفحة بالفعل: " + myName);
+      setTimeout(() => navigatePerson(myName), 1500);
+      return;
+    }
+
     const name = document.getElementById("newName")?.value.trim() || "";
     if (name.length < 2) { toast("اكتب اسمك بشكل صحيح"); return; }
     button.disabled = true;

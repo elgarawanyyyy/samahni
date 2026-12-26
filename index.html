@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090a0c">
+<meta name="theme-color" content="#faf6f0">
 <title>سامحني | Positive Energy</title>
 
 <meta http-equiv="Content-Security-Policy"
@@ -22,16 +21,16 @@ frame-ancestors 'none';">
 
 <style>
 :root {
-  --bg:#090a0c;
-  --card:#111622;
-  --item:#172033;
-  --brand:#10b981;
-  --brand2:#34d399;
-  --ink:#f8fafc;
-  --muted:#94a3b8;
-  --line:rgba(148,163,184,.14);
-  --danger:#f87171;
-  --radius:18px;
+  --bg: #faf6f0;
+  --card: #ffffff;
+  --item: #fdf9f3;
+  --brand: #d4845a;
+  --brand2: #b86a42;
+  --ink: #2a2118;
+  --muted: #7a6b5a;
+  --line: rgba(42,33,24,.09);
+  --danger: #c0625a;
+  --radius: 18px;
 }
 
 * {
@@ -73,8 +72,8 @@ header {
   font-size:19px;
   padding:5px 17px;
   border-radius:999px;
-  background:rgba(16,185,129,.09);
-  border:1px solid rgba(16,185,129,.24);
+  background:rgba(212,132,90,.08);
+  border:1px solid rgba(212,132,90,.22);
   letter-spacing:.3px;
 }
 
@@ -96,7 +95,7 @@ main {
   border:1px solid var(--line);
   border-radius:22px;
   padding:20px;
-  box-shadow:0 12px 40px rgba(0,0,0,.15);
+  box-shadow:0 12px 40px rgba(42,33,24,.08);
   animation:appear .25s ease both;
 }
 
@@ -133,12 +132,13 @@ input,textarea {
   color:var(--ink);
   font-size:14px;
   outline:none;
-  transition:border-color .2s,box-shadow .2s;
+  transition:border-color .2s,box-shadow .2s,background .2s;
 }
 
 input:focus,textarea:focus {
   border-color:var(--brand);
-  box-shadow:0 0 0 3px rgba(16,185,129,.09);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(212,132,90,.15);
 }
 
 textarea {
@@ -176,10 +176,15 @@ button:disabled {
   width:100%;
   padding:13px;
   font-size:15px;
-  background:var(--brand);
-  color:#052e16;
+  background:linear-gradient(135deg,#d4845a,#e8a878);
+  color:#fff;
   border-radius:14px;
   margin-top:9px;
+  box-shadow:0 4px 14px rgba(212,132,90,.35);
+}
+
+.main:hover {
+  background:linear-gradient(135deg,#b86a42,#d4845a);
 }
 
 .ghost {
@@ -192,42 +197,59 @@ button:disabled {
   margin-top:7px;
 }
 
+.ghost:hover {
+  background:#f5ede2;
+  border-color:rgba(212,132,90,.35);
+}
+
 .yes {
-  background:rgba(16,185,129,.14);
-  color:#6ee7b7;
+  background:rgba(212,132,90,.14);
+  color:#9a5a2f;
+  border:1px solid rgba(212,132,90,.22);
 }
 
 .no {
-  background:rgba(248,113,113,.13);
-  color:#fca5a5;
+  background:rgba(192,98,90,.10);
+  color:#a94c44;
+  border:1px solid rgba(192,98,90,.15);
 }
 
 .how {
-  background:rgba(251,191,36,.13);
-  color:#fde68a;
+  background:rgba(199,164,88,.16);
+  color:#8a6f2e;
+  border:1px solid rgba(199,164,88,.2);
 }
 
 .selected {
   outline:2px solid var(--brand2);
   outline-offset:1px;
+  filter:brightness(1.08);
 }
 
 .q,.reply,.person {
   background:var(--item);
   border:1px solid var(--line);
-  border-radius:14px;
+  border-radius:15px;
   padding:12px 14px;
   margin:9px 0;
 }
 
 .q {
+  padding:14px;
+  margin:11px 0;
   transition:border-color .2s;
+}
+
+.q:hover {
+  border-color:rgba(212,132,90,.32);
 }
 
 .q-title {
   font-size:14px;
   font-weight:800;
   margin-bottom:8px;
+  color:var(--ink);
+  line-height:1.7;
 }
 
 .person {
@@ -239,12 +261,13 @@ button:disabled {
   text-decoration:none;
   font-weight:700;
   font-size:13px;
-  transition:background .2s,border-color .2s;
+  transition:background .2s,border-color .2s,transform .18s;
 }
 
 .person:hover {
-  border-color:rgba(52,211,153,.4);
-  background:#1b2939;
+  border-color:rgba(212,132,90,.4);
+  background:#fff;
+  transform:translateY(-1px);
 }
 
 .person-name {
@@ -264,7 +287,8 @@ button:disabled {
   width:34px;
   height:34px;
   border-radius:11px;
-  background:rgba(16,185,129,.15);
+  background:rgba(212,132,90,.14);
+  border:1px solid rgba(212,132,90,.28);
   color:var(--brand2);
   display:grid;
   place-items:center;
@@ -276,7 +300,7 @@ button:disabled {
   font-size:11px;
   padding:4px 9px;
   border-radius:999px;
-  background:rgba(16,185,129,.13);
+  background:rgba(212,132,90,.13);
   color:var(--brand2);
   white-space:nowrap;
 }
@@ -285,8 +309,8 @@ button:disabled {
   width:70px;
   height:70px;
   border-radius:50%;
-  background:rgba(16,185,129,.15);
-  border:1px solid rgba(16,185,129,.3);
+  background:rgba(212,132,90,.14);
+  border:1px solid rgba(212,132,90,.28);
   color:var(--brand2);
   font-size:28px;
   font-weight:900;
@@ -321,16 +345,18 @@ button:disabled {
   font-size:13px;
   margin-top:7px;
   padding-top:7px;
-  border-top:1px dashed var(--line);
+  border-top:1px solid var(--line);
   white-space:pre-wrap;
   overflow-wrap:anywhere;
+  color:#5a4a38;
+  line-height:1.85;
 }
 
 .empty {
   text-align:center;
   color:var(--muted);
   padding:20px 12px;
-  border:1px dashed var(--line);
+  border:1px dashed rgba(212,132,90,.3);
   border-radius:13px;
   font-size:13px;
 }
@@ -345,13 +371,17 @@ button:disabled {
   cursor:pointer;
 }
 
+.back:hover {
+  color:var(--brand);
+}
+
 .toast {
   position:fixed;
   bottom:calc(16px + env(safe-area-inset-bottom));
   left:50%;
   transform:translateX(-50%);
-  background:#020617;
-  color:white;
+  background:var(--ink);
+  color:#fff;
   border:1px solid var(--brand);
   padding:10px 18px;
   border-radius:999px;
@@ -361,6 +391,7 @@ button:disabled {
   z-index:90;
   max-width:90%;
   text-align:center;
+  box-shadow:0 8px 25px rgba(42,33,24,.22);
 }
 
 .toast.show {
@@ -371,12 +402,12 @@ button:disabled {
 .modal {
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.78);
+  background:rgba(42,33,24,.55);
   display:none;
   place-items:center;
   padding:16px;
   z-index:100;
-  backdrop-filter:blur(5px);
+  backdrop-filter:blur(4px);
 }
 
 .modal.show {
@@ -385,13 +416,14 @@ button:disabled {
 
 .modal-box {
   background:var(--card);
-  border:1px solid rgba(16,185,129,.35);
+  border:1px solid rgba(212,132,90,.3);
   border-radius:21px;
   padding:25px;
   text-align:center;
   max-width:360px;
   width:100%;
   animation:appear .2s ease;
+  box-shadow:0 15px 45px rgba(42,33,24,.25);
 }
 
 footer {
@@ -414,7 +446,7 @@ footer {
 .spinner {
   width:25px;
   height:25px;
-  border:2px solid rgba(16,185,129,.15);
+  border:2px solid rgba(212,132,90,.2);
   border-top-color:var(--brand);
   border-radius:50%;
   animation:spin .7s linear infinite;
@@ -442,6 +474,276 @@ footer {
     scroll-behavior:auto!important;
   }
 }
+
+/* =========================================================
+   Light Theme Overrides — ألوان دافئة (برتقالي/بيج)
+   ========================================================= */
+
+header {
+  padding: 27px 14px 15px;
+}
+
+.logo {
+  color: var(--brand2);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(212,132,90,.35);
+  border-radius: 0;
+  padding: 0 4px 5px;
+  letter-spacing: .15px;
+  font-size: 18px;
+}
+
+.tag {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px auto 0;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .18s, border-color .18s, color .18s;
+}
+
+.sound-toggle:hover {
+  background: var(--item);
+  border-color: rgba(212,132,90,.35);
+}
+
+.sound-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px rgba(212,132,90,.15);
+}
+
+.sound-toggle[aria-pressed="false"] .sound-dot {
+  background: #c9b8a5;
+  box-shadow: none;
+}
+
+main {
+  padding-top: 8px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  padding: 21px;
+  box-shadow: 0 9px 28px rgba(42,33,24,.08);
+}
+
+h2 {
+  color: var(--ink);
+  letter-spacing: -.35px;
+}
+
+h3 {
+  color: #5a4a38;
+  font-weight: 800;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+input, textarea {
+  background: var(--item);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 13px;
+  transition: border-color .18s, background .18s, box-shadow .18s;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #a89680;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--brand);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(212,132,90,.15);
+}
+
+button {
+  border-radius: 13px;
+  transition: transform .16s ease, background .18s, border-color .18s, opacity .18s;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--brand2);
+  outline-offset: 3px;
+}
+
+.main {
+  background: linear-gradient(135deg, #d4845a, #e8a878);
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(212,132,90,.35);
+}
+
+.main:hover {
+  background: linear-gradient(135deg, #b86a42, #d4845a);
+}
+
+.ghost {
+  background: var(--item);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.ghost:hover {
+  background: #f5ede2;
+  border-color: rgba(212,132,90,.35);
+}
+
+.yes {
+  background: rgba(212,132,90,.14);
+  color: #9a5a2f;
+  border: 1px solid rgba(212,132,90,.22);
+}
+
+.no {
+  background: rgba(192,98,90,.10);
+  color: #a94c44;
+  border: 1px solid rgba(192,98,90,.15);
+}
+
+.how {
+  background: rgba(199,164,88,.16);
+  color: #8a6f2e;
+  border: 1px solid rgba(199,164,88,.2);
+}
+
+.selected {
+  outline: 2px solid var(--brand2);
+  outline-offset: 1px;
+  filter: brightness(1.08);
+}
+
+.q, .reply, .person {
+  background: var(--item);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.q {
+  padding: 14px;
+  margin: 11px 0;
+}
+
+.q:hover {
+  border-color: rgba(212,132,90,.32);
+}
+
+.q-title {
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.person {
+  padding: 12px 13px;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+
+.person:hover {
+  border-color: rgba(212,132,90,.4);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.person-letter, .avatar {
+  background: rgba(212,132,90,.14);
+  border: 1px solid rgba(212,132,90,.28);
+  color: var(--brand2);
+}
+
+.pill {
+  background: rgba(212,132,90,.13);
+  color: var(--brand2);
+}
+
+.who, .count-label {
+  color: var(--brand2);
+}
+
+.meta, .hint {
+  color: var(--muted);
+}
+
+.msg {
+  border-top: 1px solid var(--line);
+  color: #5a4a38;
+  line-height: 1.85;
+}
+
+.empty {
+  border: 1px dashed rgba(212,132,90,.3);
+  color: var(--muted);
+}
+
+.back {
+  color: var(--brand2);
+}
+
+.back:hover {
+  color: var(--brand);
+}
+
+.toast {
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--brand);
+  box-shadow: 0 8px 25px rgba(42,33,24,.22);
+}
+
+.modal {
+  background: rgba(42,33,24,.55);
+  backdrop-filter: blur(4px);
+}
+
+.modal-box {
+  background: var(--card);
+  border: 1px solid rgba(212,132,90,.3);
+  box-shadow: 0 15px 45px rgba(42,33,24,.25);
+}
+
+.modal-box button {
+  color: var(--ink);
+}
+
+.spinner {
+  border-color: rgba(212,132,90,.2);
+  border-top-color: var(--brand);
+}
+
+footer {
+  color: var(--muted);
+}
+
+@media (hover:none) {
+  .person:hover { transform: none; }
+}
+
+@media(max-width:380px) {
+  .card { padding: 16px; }
+  .sound-toggle { margin-top: 10px; }
+}
+
 </style>
 </head>
 
@@ -449,7 +751,12 @@ footer {
 
 <header>
   <div class="logo">Positive Energy</div>
-  <span class="tag">سامحني • نسخة محسّنة</span>
+  <span class="tag">سامحني • مساحة للكلام من القلب</span>
+  <button class="sound-toggle" id="soundToggle" type="button"
+          aria-pressed="true" aria-label="إيقاف الأصوات">
+    <span class="sound-dot" aria-hidden="true"></span>
+    <span id="soundToggleText">الصوت يعمل</span>
+  </button>
 </header>
 
 <main>
@@ -509,6 +816,99 @@ const SINS = [
 
 const app = document.getElementById("app");
 const modal = document.getElementById("salatModal");
+
+
+/* =========================================================
+   أصوات خفيفة — تبدأ بعد تفاعل المستخدم فقط
+   ========================================================= */
+const SOUND_STORAGE_KEY = "pe_samahni_sound_v1";
+let soundEnabled = localStorage.getItem(SOUND_STORAGE_KEY) !== "off";
+let audioContext = null;
+
+function syncSoundToggle() {
+  const toggle = document.getElementById("soundToggle");
+  const label = document.getElementById("soundToggleText");
+  if (!toggle || !label) return;
+
+  toggle.setAttribute("aria-pressed", String(soundEnabled));
+  toggle.setAttribute(
+    "aria-label",
+    soundEnabled ? "إيقاف الأصوات" : "تشغيل الأصوات"
+  );
+  label.textContent = soundEnabled ? "الصوت يعمل" : "الصوت مغلق";
+}
+
+function playSound(kind = "tap") {
+  if (!soundEnabled) return;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  try {
+    if (!audioContext) audioContext = new AudioCtx();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume().catch(() => {});
+    }
+
+    const now = audioContext.currentTime;
+
+    const note = (frequency, delay, duration, volume, wave = "sine") => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = wave;
+      oscillator.frequency.setValueAtTime(frequency, now + delay);
+      oscillator.frequency.exponentialRampToValueAtTime(
+        Math.max(90, frequency * 0.82),
+        now + delay + duration
+      );
+
+      gain.gain.setValueAtTime(0.0001, now + delay);
+      gain.gain.exponentialRampToValueAtTime(
+        volume,
+        now + delay + 0.012
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + delay + duration
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now + delay);
+      oscillator.stop(now + delay + duration + 0.025);
+    };
+
+    if (kind === "success") {
+      note(523.25, 0, 0.19, 0.035, "sine");
+      note(659.25, 0.12, 0.23, 0.027, "sine");
+    } else if (kind === "warm") {
+      note(440, 0, 0.16, 0.024, "triangle");
+      note(554.37, 0.08, 0.18, 0.018, "sine");
+    } else if (kind === "pencil") {
+      note(330, 0, 0.055, 0.018, "triangle");
+    } else if (kind === "copy") {
+      note(740, 0, 0.065, 0.018, "sine");
+    } else {
+      note(390, 0, 0.045, 0.014, "triangle");
+    }
+  } catch (error) {
+    // الصوت تحسين اختياري؛ أي مشكلة فيه لا تؤثر على وظائف الصفحة.
+  }
+}
+
+const soundToggle = document.getElementById("soundToggle");
+syncSoundToggle();
+
+soundToggle?.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? "on" : "off");
+  syncSoundToggle();
+
+  if (soundEnabled) playSound("warm");
+});
+
 
 let state = {
   people: [],
@@ -967,6 +1367,15 @@ async function loadHome(force = false) {
 async function loadPerson(name, offset = 0, append = false) {
   const requestId = ++personRequestId;
 
+  const draft = append ? {
+    from: document.getElementById("from")?.value || "",
+    message: document.getElementById("msg")?.value || "",
+    how: Object.fromEntries(SINS.map((question, index) => [
+      index,
+      document.getElementById("how-text-" + index)?.value || ""
+    ]))
+  } : null;
+
   if (!append) {
     currentPerson = null;
     currentReplies = [];
@@ -1007,6 +1416,18 @@ async function loadPerson(name, offset = 0, append = false) {
     replyOffset = currentReplies.length;
 
     renderPerson();
+
+    if (append && draft) {
+      const fromInput = document.getElementById("from");
+      const messageInput = document.getElementById("msg");
+      if (fromInput) fromInput.value = draft.from;
+      if (messageInput) messageInput.value = draft.message;
+
+      Object.entries(draft.how).forEach(([index, value]) => {
+        const field = document.getElementById("how-text-" + index);
+        if (field) field.value = value;
+      });
+    }
 
   } catch(error) {
     if (requestId !== personRequestId) return;
@@ -1061,6 +1482,7 @@ app.addEventListener("click", async event => {
       .forEach(item => item.classList.remove("selected"));
 
     button.classList.add("selected");
+    playSound(value === "مسامحك" ? "warm" : value === "هقولك ازاي" ? "pencil" : "tap");
 
     const box = document.getElementById("how-" + index);
 
@@ -1115,6 +1537,7 @@ app.addEventListener("click", async event => {
     try {
       await navigator.clipboard.writeText(location.href);
       toast("اتنسخ اللينك");
+      playSound("copy");
     } catch(error) {
       prompt("انسخ اللينك:", location.href);
     }
@@ -1144,6 +1567,7 @@ app.addEventListener("click", async event => {
 
       sessionStorage.removeItem(CACHE_KEY);
 
+      playSound("success");
       navigatePerson(name);
 
     } catch(error) {
@@ -1215,7 +1639,8 @@ app.addEventListener("click", async event => {
 
       answers = {};
 
-      toast("وصل 💚");
+      toast("وصل كلامك 💚");
+      playSound("success");
 
       openSalat();
 

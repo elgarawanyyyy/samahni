@@ -561,7 +561,7 @@ function getCurrentName() {
 }
 
 function navigateHome() {
-  history.pushState({}, "", location.pathname);
+  history.pushState({ page: "home" }, "", location.pathname);
   currentPerson = null;
   answers = {};
   showAllPeople = false;
@@ -569,7 +569,7 @@ function navigateHome() {
 }
 
 function navigatePerson(name) {
-  history.pushState({}, "", location.pathname + "?name=" + encodeURIComponent(name));
+  history.pushState({ page:"person", name }, "", location.pathname + "?name=" + encodeURIComponent(name));
   answers = {};
   loadPerson(name);
 }
@@ -577,7 +577,7 @@ function navigatePerson(name) {
 window.addEventListener("popstate", () => {
   const name = getCurrentName();
   if (name) { answers = {}; loadPerson(name); }
-  else { currentPerson = null; loadHome(); }
+  else { currentPerson = null; answers = {}; loadHome(); }
 });
 
 /* ===== HOME ===== */
@@ -585,7 +585,6 @@ function renderHome() {
   const query = document.getElementById("searchPeople")?.value || "";
   const myName = getMyName();
 
-  // زر "صفحتي" — يظهر في الرئيسية لو المستخدم عنده صفحة
   const myPageBtn = myName
     ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
          <span class="person-name">
@@ -593,8 +592,7 @@ function renderHome() {
            <span>صفحتي — ${esc(myName)}</span>
          </span>
          <span class="arrow">←</span>
-       </a>`
-    : "";
+       </a>` : "";
 
   const people = state.people.filter(person =>
     person.name.toLowerCase().includes(query.trim().toLowerCase())
@@ -680,7 +678,6 @@ function renderPerson() {
       </div>`;
   }).join("");
 
-  // زر "صفحتي" — يظهر في صفحات الناس لو المستخدم عنده صفحة
   const myPageBtn = (!isMyPage && myName)
     ? `<a class="my-page-btn" href="?name=${encodeURIComponent(myName)}" data-person="${esc(myName)}">
          <span class="person-name">
@@ -690,8 +687,15 @@ function renderPerson() {
          <span class="arrow">←</span>
        </a>` : "";
 
-  // زر "احذف الصفحة دي" — يظهر في أي صفحة، مع تأكيد بالاسم
-  const deleteBtn = `<button class="delete-btn" data-act="delete">🗑 احذف الصفحة دي</button>`;
+  // زر "اعمل صفحتي" — يظهر لو المستخدم لسه معملش صفحة
+  const createPageBtn = (!isMyPage && !myName)
+    ? `<button class="main" data-act="create-from-person" style="margin-top:10px">
+         🙏 اعمل صفحتي إنت كمان
+       </button>` : "";
+
+  // زر "احذف" — يظهر بس في صفحته هو
+  const deleteBtn = isMyPage
+    ? `<button class="delete-btn" data-act="delete">🗑 احذف صفحتي</button>` : "";
 
   const pePromo = `
     <div class="pe-promo">
@@ -724,6 +728,7 @@ function renderPerson() {
     <button class="main" data-act="send">ابعت</button>
     <button class="ghost" data-act="copy">انسخ اللينك</button>
     ${myPageBtn}
+    ${createPageBtn}
     ${pePromo}
     <h3>الردود <span class="count-label">(${totalReplies})</span></h3>
     <div id="repliesList">${repliesHtml}</div>
@@ -866,29 +871,38 @@ app.addEventListener("click", async event => {
     return;
   }
 
+  if (action === "create-from-person") {
+    navigateHome();
+    setTimeout(() => {
+      const input = document.getElementById("newName");
+      if (input) {
+        input.focus();
+        input.scrollIntoView({ behavior:"smooth", block:"center" });
+      }
+    }, 300);
+    return;
+  }
+
   if (action === "delete") {
-    if (!currentPerson) return;
-    const target = currentPerson.name;
-    const confirmText = prompt(
-      `عشان تحذف صفحة "${target}" وكل الردود اللي عليها، اكتب الاسم "${target}" بالظبط:`
-    );
-    if (confirmText !== target) {
-      if (confirmText !== null) toast("الاسم مش مطابق — مفيش حذف");
+    const myName = getMyName();
+    if (!myName || !currentPerson || myName !== currentPerson.name) {
+      toast("مش مسموح تحذف صفحة حد تاني");
       return;
     }
+    if (!confirm("متأكد إنك عايز تحذف صفحتك وكل الردود اللي عليها؟")) return;
     button.disabled = true;
     button.textContent = "جاري الحذف...";
     try {
-      await apiPost({ type:"delete", name: target });
-      if (getMyName() === target) clearMyName();
+      await apiPost({ type:"delete", name:myName, owner:myName });
+      clearMyName();
       sessionStorage.removeItem(CACHE_KEY);
-      toast("اتحذفت الصفحة");
+      toast("اتحذفت صفحتك");
       playSound("success");
       navigateHome();
     } catch(error) {
       toast("خطأ: " + error.message);
       button.disabled = false;
-      button.textContent = "🗑 احذف الصفحة دي";
+      button.textContent = "🗑 احذف صفحتي";
     }
     return;
   }
@@ -948,6 +962,11 @@ app.addEventListener("click", async event => {
 
 async function init() {
   const name = getCurrentName();
+  history.replaceState(
+    name ? { page:"person", name } : { page:"home" },
+    "",
+    location.href
+  );
   if (name) await loadPerson(name);
   else await loadHome();
 }

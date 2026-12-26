@@ -284,7 +284,6 @@ footer { color: var(--muted); }
   .sound-toggle { margin-top: 10px; }
 }
 
-/* زر "صفحتي" */
 .my-page-btn {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   background: rgba(212,132,90,.14); border: 1px solid rgba(212,132,90,.35);
@@ -298,7 +297,6 @@ footer { color: var(--muted); }
 }
 .my-page-btn .arrow { color: var(--brand2); font-weight: 900; font-size: 16px; }
 
-/* زر حذف الصفحة */
 .delete-btn {
   width: 100%; padding: 11px;
   background: rgba(192,98,90,.08); color: #a94c44;
@@ -308,7 +306,6 @@ footer { color: var(--muted); }
 }
 .delete-btn:hover { background: rgba(192,98,90,.15); border-color: rgba(192,98,90,.5); }
 
-/* رسالة Positive Energy */
 .pe-promo {
   background: rgba(212,132,90,.08);
   border: 1px solid rgba(212,132,90,.25);
@@ -802,11 +799,8 @@ async function loadPerson(name, offset = 0, append = false) {
     }
   } catch(error) {
     if (requestId !== personRequestId) return;
-    app.innerHTML = `
-      <h2>تعذر تحميل الصفحة</h2>
-      <p>${esc(error.message)}</p>
-      <button class="main" data-act="retry-person">إعادة المحاولة</button>
-      <a class="back" data-act="home">← كل الناس</a>`;
+    toast("تعذر تحميل الصفحة — رجعناك للرئيسية");
+    navigateHome();
   } finally {
     loadingMore = false;
   }
